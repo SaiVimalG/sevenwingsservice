@@ -1,5 +1,12 @@
 # Search Console setup
 
+## Black Friday sharing page
+
+- [x] Host the permission-approved original artwork and an uncropped 1200×630 sharing rendition.
+- [x] Create a dedicated custom-domain offer page with sharing metadata and WhatsApp contact.
+- [x] Verify desktop/mobile display, WhatsApp destination, server-rendered sharing metadata and publicly accessible preview image.
+- [ ] Publish the page and confirm the custom-domain page and direct image URLs.
+
 ## Private page SEO review
 
 - [x] Add a blog-admin page accepting production custom-domain URLs and showing live content/crawler evidence with streamed AI recommendations.

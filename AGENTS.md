@@ -13,3 +13,4 @@
 
 - Consolidate the legacy Germany Opportunity Card program URL into the service route with a permanent redirect; internal links and sitemaps use the service, while the Hyderabad page retains its local intent.
 - Render only configured company social profiles in navigation and structured data; omit unverified profiles rather than invent destinations.
+- Dedicated offer pages serve original artwork without cropping and use a small, uncropped share rendition in server-rendered leaf metadata so messaging crawlers can retrieve the same creative.
