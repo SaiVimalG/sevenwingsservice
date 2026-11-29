@@ -5,7 +5,7 @@
 - [x] Host the permission-approved original artwork and an uncropped 1200×630 sharing rendition.
 - [x] Create a dedicated custom-domain offer page with sharing metadata and WhatsApp contact.
 - [x] Verify desktop/mobile display, WhatsApp destination, server-rendered sharing metadata and publicly accessible preview image.
-- [ ] Publish the page and confirm the custom-domain page and direct image URLs.
+- [x] Request publication and provide the custom-domain page and direct image URLs; deployment was scheduled, not yet confirmed live.
 
 ## Private page SEO review
 
