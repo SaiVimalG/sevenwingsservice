@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as BlackFridayOfferRouteImport } from './routes/black-friday-offer'
 import { Route as BookConsultationRouteImport } from './routes/book-consultation'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EligibilityRouteImport } from './routes/eligibility'
@@ -61,6 +62,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlackFridayOfferRoute = BlackFridayOfferRouteImport.update({
+  id: '/black-friday-offer',
+  path: '/black-friday-offer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BookConsultationRoute = BookConsultationRouteImport.update({
@@ -288,6 +294,7 @@ const LovableEmailTransactionalSendRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/black-friday-offer': typeof BlackFridayOfferRoute
   '/book-consultation': typeof BookConsultationRoute
   '/contact': typeof ContactRoute
   '/eligibility': typeof EligibilityRouteWithChildren
@@ -333,6 +340,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/black-friday-offer': typeof BlackFridayOfferRoute
   '/book-consultation': typeof BookConsultationRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
@@ -378,6 +386,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/black-friday-offer': typeof BlackFridayOfferRoute
   '/book-consultation': typeof BookConsultationRoute
   '/contact': typeof ContactRoute
   '/eligibility': typeof EligibilityRouteWithChildren
@@ -425,6 +434,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/black-friday-offer'
     | '/book-consultation'
     | '/contact'
     | '/eligibility'
@@ -470,6 +480,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/black-friday-offer'
     | '/book-consultation'
     | '/contact'
     | '/faq'
@@ -514,6 +525,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/black-friday-offer'
     | '/book-consultation'
     | '/contact'
     | '/eligibility'
@@ -560,6 +572,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  BlackFridayOfferRoute: typeof BlackFridayOfferRoute
   BookConsultationRoute: typeof BookConsultationRoute
   ContactRoute: typeof ContactRoute
   EligibilityRoute: typeof EligibilityRouteWithChildren
@@ -606,6 +619,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/black-friday-offer': {
+      id: '/black-friday-offer'
+      path: '/black-friday-offer'
+      fullPath: '/black-friday-offer'
+      preLoaderRoute: typeof BlackFridayOfferRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/book-consultation': {
@@ -942,6 +962,7 @@ const EligibilityRouteWithChildren = EligibilityRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  BlackFridayOfferRoute: BlackFridayOfferRoute,
   BookConsultationRoute: BookConsultationRoute,
   ContactRoute: ContactRoute,
   EligibilityRoute: EligibilityRouteWithChildren,
