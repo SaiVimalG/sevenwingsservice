@@ -115,8 +115,8 @@ export const SERVICES: Service[] = [
     image: germany,
     flag: "🇩🇪",
     country: "Germany",
-    metaTitle: "Germany Opportunity Card: Eligibility & Support | 7 Wings",
-    metaDescription: "Explore Germany Opportunity Card eligibility, the six-point route, documents and 2026 funds. Check your profile and get application support from 7 Wings.",
+    metaTitle: "Germany Opportunity Card (Chancenkarte) 2026 | 7 Wings",
+    metaDescription: "Germany Opportunity Card (Chancenkarte) 2026 complete guide: 6-point eligibility, €1,091/mo blocked account, ZAB/ANABIN, documents & visa filing support.",
   },
   {
     slug: "australia-pr",
@@ -146,8 +146,8 @@ export const SERVICES: Service[] = [
     image: australia,
     flag: "🇦🇺",
     country: "Australia",
-    metaTitle: "Immigration Consultancy in Hyderabad for Australia PR | 7 Wings",
-    metaDescription: "Immigration consultancy in Hyderabad for Australia PR — skills assessment, points uplift, state nomination and Subclass 189/190/491 by 7 Wings.",
+    metaTitle: "Australia PR Consultants in Hyderabad | 7 Wings Immigration",
+    metaDescription: "Australia PR consultants in Hyderabad for Subclass 189, 190 & 491 — skills assessment, SkillSelect points uplift, state nomination and lodgement by 7 Wings.",
   },
   {
     slug: "canada-pr",
@@ -177,8 +177,8 @@ export const SERVICES: Service[] = [
     image: canada,
     flag: "🇨🇦",
     country: "Canada",
-    metaTitle: "Immigration Consultancy in Hyderabad for Canada PR | 7 Wings",
-    metaDescription: "Immigration consultancy in Hyderabad for Canada PR — Express Entry, PNP, ECA, IELTS/CELPIP and family sponsorship with transparent fees.",
+    metaTitle: "Canada PR Consultants in Hyderabad | 7 Wings Immigration",
+    metaDescription: "Canada PR consultants in Hyderabad for Express Entry, PNP, ECA, IELTS/CELPIP and family sponsorship — transparent fixed fees and senior-led guidance.",
   },
   {
     slug: "jss-program",
@@ -292,8 +292,8 @@ export interface BlogPost {
 export const BLOG: BlogPost[] = [
   {
     slug: "germany-opportunity-card-2026-changes",
-    title: "Germany Opportunity Card (Chancenkarte) – Job Seeker Visa",
-    excerpt: "A complete guide to the Germany Opportunity Card (Chancenkarte) — eligibility, points system, and application process for Indian applicants.",
+    title: "Germany Opportunity Card Guide for Indian Applicants",
+    excerpt: "Guide to the Germany Opportunity Card for Indians: eligibility, points, required documents, and how to apply with 7 Wings Immigration support.",
     date: "May 12, 2026",
     readTime: "8 min read",
     category: "Germany",
@@ -367,8 +367,8 @@ export const BLOG: BlogPost[] = [
   },
   {
     slug: "canada-pr-category-draws-2026",
-    title: "Canada PR in 2026: Why category-based draws are the easiest route now",
-    excerpt: "If your CRS score is between 450 and 480, category-based Express Entry draws are now your best path to an ITA.",
+    title: "Canada PR 2026: Category-Based Draws Explained",
+    excerpt: "CRS between 450-480? Learn how Canada category-based Express Entry draws can improve your chances of getting an ITA in 2026.",
     date: "Apr 28, 2026",
     readTime: "5 min read",
     category: "Canada",
@@ -409,8 +409,8 @@ export const BLOG: BlogPost[] = [
   },
   {
     slug: "australia-pr-state-nomination-cycle-fy26",
-    title: "Australia PR FY26: Picking the right state can save you 12 months",
-    excerpt: "NSW, Victoria, Queensland or South Australia - your choice of state nomination decides how fast your 190 or 491 visa lands.",
+    title: "Australia PR FY26: Choose the Right State Nomination",
+    excerpt: "Compare NSW, Victoria, Queensland and South Australia to choose the right 190 or 491 state nomination and speed up Australia PR.",
     date: "Apr 09, 2026",
     readTime: "7 min read",
     category: "Australia",
@@ -452,8 +452,8 @@ export const BLOG: BlogPost[] = [
   },
   {
     slug: "jss-program-relocation-checklist",
-    title: "The JSS Program: How we get Hyderabad professionals job offers abroad",
-    excerpt: "Job-Search Support is for ambitious professionals who want a real overseas offer first - and the migration paperwork second.",
+    title: "JSS Program: Job Search Support for Global Roles",
+    excerpt: "See how 7 Wings JSS helps professionals get overseas job offers through CV rebuild, recruiter outreach, interviews and relocation support.",
     date: "Mar 22, 2026",
     readTime: "8 min read",
     category: "JSS Program",
@@ -1632,15 +1632,145 @@ export const COUNTRY_PROGRAMS: CountryGroup[] = [
       "Australia's points-tested SkillSelect pathways reward strong English, age and experience. We profile, score, lodge EOIs and steer state-nomination strategy from day one.",
     image: australia,
     programs: [
-      { slug: "australia-pr-189", title: "Australia PR · 189 Visa", short: "Skilled Independent permanent residency, no sponsor required." },
-      { slug: "australia-pr-190", title: "Australia PR · 190 Visa", short: "State-nominated permanent residency for in-demand occupations." },
-      { slug: "australia-pr-491", title: "Australia PR · 491 Visa", short: "Regional skilled work visa with a PR pathway through 191." },
+      {
+        slug: "australia-pr-189",
+        title: "Australia PR · 189 Visa",
+        short: "Skilled Independent permanent residency, no sponsor required.",
+        details: {
+          intro:
+            "The Australia Skilled Independent Visa (Subclass 189) grants permanent residency without state or employer sponsorship. Designed for high-scoring skilled professionals whose occupation sits on Australia's Medium and Long-term Strategic Skills List (MLTSSL), Subclass 189 lets you live and work anywhere in Australia from day one. 7 Wings Immigration in Hyderabad manages your skills assessment, SkillSelect points optimisation, Expression of Interest (EOI), and PR lodgement end-to-end.",
+          sections: [
+            {
+              heading: "Subclass 189 Key Requirements",
+              paragraphs: [
+                "**Skilled Occupation:** Your occupation must appear on the eligible MLTSSL list with a positive skills assessment from the relevant authority (ACS, Engineers Australia, VETASSESS, ANMAC, etc.).",
+                "**Minimum Points:** You need at least 65 points on the SkillSelect grid, though competitive invitation rounds typically favour 75–90+ points depending on occupation.",
+                "**Age & English:** You must be under 45 at the time of invitation and hold at least Competent English (Proficient or Superior IELTS/PTE earns +10 or +20 points).",
+              ],
+            },
+            {
+              heading: "Application Process from India",
+              paragraphs: [
+                "**1. Skills Assessment:** Compile degree transcripts, employment references, and pay evidence for your assessing body.",
+                "**2. English & Points Uplift:** Target PTE/IELTS score uplift, NAATI CCL (+5 points), or partner skill points before submitting your EOI.",
+                "**3. EOI & Invitation:** Lodge your SkillSelect EOI, receive an Invitation to Apply (ITA), and submit your final Subclass 189 application with PCC and medicals.",
+              ],
+            },
+          ],
+          why7Wings: [
+            "Dedicated skills assessment preparation for ACS, Engineers Australia, and VETASSESS.",
+            "Line-by-line points audit so you don't miss legitimate claims for experience, partner skills, or NAATI.",
+            "Transparent fixed-fee milestones with zero hidden agency charges.",
+          ],
+          faqs: [
+            { q: "What is the minimum points score for Australia 189?", a: "The statutory minimum to submit an EOI is 65 points, though invitation cut-offs vary by occupation and demand in each SkillSelect round." },
+            { q: "Do I need a job offer or state sponsorship for Subclass 189?", a: "No. Subclass 189 is an independent PR visa requiring neither an employer sponsor nor a state nomination." },
+            { q: "Can I check my 189 points before booking?", a: "Yes — use our free Australia 189 Points Calculator to estimate your score, then review it with a senior Hyderabad counsellor." },
+          ],
+        },
+      },
+      {
+        slug: "australia-pr-190",
+        title: "Australia PR · 190 Visa",
+        short: "State-nominated permanent residency for in-demand occupations.",
+        details: {
+          intro:
+            "The Skilled Nominated Visa (Subclass 190) is a permanent residency pathway backed by an Australian state or territory government (NSW, Victoria, Queensland, South Australia, Western Australia, ACT, or Tasmania). A state nomination adds +5 points to your SkillSelect score and opens occupations unavailable under Subclass 189. From our Hyderabad office, 7 Wings Immigration maps your profile to active state nomination criteria and prepares a decision-ready application.",
+          sections: [
+            {
+              heading: "Why Choose Subclass 190",
+              paragraphs: [
+                "**+5 Nomination Points:** State nomination boosts a 60-point profile to the 65-point threshold and strengthens competitiveness.",
+                "**Broader Occupation Lists:** Access state-specific skilled lists beyond the federal 189 list.",
+                "**Immediate Permanent Residency:** Grant confers full PR rights, Medicare access, and a commitment to live in the nominating state for the initial settlement period.",
+              ],
+            },
+            {
+              heading: "State Nomination Strategy",
+              paragraphs: [
+                "**State Criteria Matching:** Each state sets unique rules on onshore/offshore eligibility, minimum experience, English level, and ROI (Registration of Interest) windows.",
+                "**Complete Dossier Preparation:** Skills assessment, EOI, state ROI/nomination application, and Department of Home Affairs lodgement coordinated in sequence.",
+              ],
+            },
+          ],
+          why7Wings: [
+            "Real-time tracking of NSW, VIC, WA, SA, QLD, ACT, and Tasmania offshore streams.",
+            "Clean EOI and ROI drafting tailored to each state's priority sectors.",
+            "End-to-end documentation, medicals, and PCC coordination from Hyderabad.",
+          ],
+          faqs: [
+            { q: "How many extra points does Subclass 190 give?", a: "An approved state or territory nomination adds +5 points to your SkillSelect score." },
+            { q: "Can offshore applicants in India get a 190 nomination?", a: "Yes. Several Australian states nominate offshore applicants in priority occupations such as IT, engineering, healthcare, and trades." },
+          ],
+        },
+      },
+      {
+        slug: "australia-pr-491",
+        title: "Australia PR · 491 Visa",
+        short: "Regional skilled work visa with a PR pathway through 191.",
+        details: {
+          intro:
+            "The Skilled Work Regional (Provisional) Visa (Subclass 491) gives you +15 points through state/territory nomination or eligible family sponsorship to live and work in designated regional Australia (including major hubs such as Adelaide, Perth, Gold Coast, Canberra, and regional NSW/VIC). After meeting residence and income requirements for 3 years, holders can transition to permanent residency via Subclass 191.",
+          sections: [
+            {
+              heading: "Subclass 491 Advantages",
+              paragraphs: [
+                "**+15 Bonus Points:** Ideal if your base score is 50–60 and needs a major boost to reach 65+.",
+                "**Large Regional Footprint:** Designated regional areas cover every city outside Sydney, Melbourne, and Brisbane.",
+                "**Clear Path to PR (Subclass 191):** Convert to permanent residence after 3 years of compliance with regional living and working rules.",
+              ],
+            },
+          ],
+          why7Wings: [
+            "Parallel 189, 190, and 491 EOI strategy so you maximise invitation chances.",
+            "Accurate skills assessment and state ROI filing from our Hyderabad desk.",
+          ],
+          faqs: [
+            { q: "Does Subclass 491 lead to Australian PR?", a: "Yes. Subclass 491 is a 5-year provisional visa with a direct pathway to permanent residency under Subclass 191 after 3 years of meeting residence conditions." },
+            { q: "How many points does 491 nomination add?", a: "Regional state/territory nomination or eligible family sponsorship adds +15 points to your SkillSelect total." },
+          ],
+        },
+      },
       { slug: "australia-skilled-independent", title: "Skilled Independent Visa", short: "Points-tested PR independent of any sponsorship." },
       { slug: "australia-skilled-nominated", title: "Skilled Nominated Visa", short: "PR through a state or territory nomination boost." },
       { slug: "australia-regional-skilled", title: "Regional Skilled Visa", short: "Live and work in designated regional Australia." },
       { slug: "australia-student-visa", title: "Australia Student Visa", short: "Subclass 500 for full-time study at registered institutions." },
       { slug: "australia-temporary-graduate-485", title: "Temporary Graduate Visa (485)", short: "Post-study work rights for international graduates." },
-      { slug: "australia-employer-sponsored", title: "Employer Sponsored Visa", short: "TSS and ENS pathways through an Australian sponsor." },
+      {
+        slug: "australia-employer-sponsored",
+        title: "Employer Sponsored Visa",
+        short: "Skills in Demand (482) and ENS (186) pathways through an Australian sponsor.",
+        details: {
+          intro:
+            "Australia's Employer Sponsored Visas let Australian businesses sponsor skilled overseas professionals when local talent is unavailable. Whether you hold a job offer under the Skills in Demand (Subclass 482) visa or qualify directly for permanent residency via the Employer Nomination Scheme (Subclass 186), 7 Wings Immigration supports Indian professionals with occupation alignment, skills verification, and complete visa filing.",
+          sections: [
+            {
+              heading: "Main Employer-Sponsored Pathways",
+              paragraphs: [
+                "**Skills in Demand / Subclass 482:** Temporary skilled work visa (up to 4 years) sponsored by an approved Australian employer, with a pathway to Subclass 186 PR.",
+                "**Employer Nomination Scheme (Subclass 186):** Direct permanent residency via the Direct Entry stream (with skills assessment + 3 years experience) or Temporary Residence Transition stream.",
+                "**Regional Sponsored (Subclass 494):** Five-year employer-sponsored visa for regional employers leading to Subclass 191 PR.",
+              ],
+            },
+            {
+              heading: "Eligibility Checklist for Applicants",
+              paragraphs: [
+                "**Approved Sponsor & Nomination:** Your prospective employer must hold Standard Business Sponsorship (SBS) approval and lodge an eligible occupation nomination meeting salary thresholds.",
+                "**Work Experience & Qualifications:** Relevant experience (typically 1–3+ years depending on stream) backed by reference letters, payslips, and tax records, plus English proficiency and skills assessment where required.",
+              ],
+            },
+          ],
+          why7Wings: [
+            "Experience-letter, tax-record, and qualification verification before employer nomination lodgement.",
+            "Coordinated visa + JSS employer-outreach guidance for candidates targeting sponsored roles.",
+            "Clear advice on transitioning from Subclass 482 to Subclass 186 permanent residency.",
+          ],
+          faqs: [
+            { q: "Do I need a job offer for an Australia Employer Sponsored Visa?", a: "Yes. Both Subclass 482 and Subclass 186 require a genuine job offer and approved nomination from an eligible Australian employer." },
+            { q: "Can Subclass 482 lead to Australia PR?", a: "Yes. Under the Temporary Residence Transition (TRT) stream of Subclass 186, eligible 482 holders can transition to permanent residency." },
+          ],
+        },
+      },
       { slug: "australia-partner-visa", title: "Partner Visa", short: "Join your Australian partner with provisional-to-PR pathway." },
     ],
   },
@@ -1654,8 +1784,61 @@ export const COUNTRY_PROGRAMS: CountryGroup[] = [
       "From Express Entry CRS optimisation to PNP nominations and study-to-PR plans, we map the fastest route to Canadian permanent residency for Indian professionals and students.",
     image: canada,
     programs: [
-      { slug: "canada-express-entry", title: "Express Entry", short: "Federal CRS-ranked PR pool for skilled workers." },
-      { slug: "canada-pnp", title: "Provincial Nominee Program (PNP)", short: "Province-driven PR streams matching local skills demand." },
+      {
+        slug: "canada-express-entry",
+        title: "Express Entry",
+        short: "Federal CRS-ranked PR pool for skilled workers.",
+        details: {
+          intro:
+            "Express Entry is Canada's fastest federal pathway to permanent residency, managing applications under the Federal Skilled Worker Program (FSWP), Canadian Experience Class (CEC), and Federal Skilled Trades Program (FSTP). Candidates are ranked using the Comprehensive Ranking System (CRS) and invited via general, CEC, or category-based draws (STEM, Healthcare, Trades, French). 7 Wings Immigration in Hyderabad helps you maximise CRS points, complete WES/ECA, and submit a complete PR file.",
+          sections: [
+            {
+              heading: "How Express Entry Works",
+              paragraphs: [
+                "**1. Check Eligibility & NOC 2021:** Confirm your primary work experience falls under TEER 0, 1, 2, or 3 and meets the 67/100 FSWP grid if applying from outside Canada.",
+                "**2. ECA & Language Tests:** Obtain an Educational Credential Assessment (WES/IQAS) and target CLB 9+ in IELTS General or CELPIP to unlock maximum skill-transferability points.",
+                "**3. CRS Pool & ITA:** Enter the Express Entry pool, optimise for category-based draws or PNP nomination (+600 points), and submit your e-APR within 60 days of receiving an ITA.",
+              ],
+            },
+          ],
+          why7Wings: [
+            "Accurate NOC 2021 TEER mapping and employer reference-letter drafting so IRCC accepts every year of experience.",
+            "Parallel Provincial Nominee Program (PNP) tracking when CRS sits below general cut-offs.",
+            "Transparent fixed-fee consultation from our HITEC City, Hyderabad office.",
+          ],
+          faqs: [
+            { q: "What CRS score do I need for Canada Express Entry?", a: "General and CEC draws typically require higher CRS scores, while category-based draws (Healthcare, Trades, STEM, French) often invite at lower thresholds. Use our free CRS Calculator to check your current score." },
+            { q: "How long is an Express Entry profile valid?", a: "An Express Entry profile remains active in the pool for 12 months unless you receive an Invitation to Apply (ITA) sooner." },
+          ],
+        },
+      },
+      {
+        slug: "canada-pnp",
+        title: "Provincial Nominee Program (PNP)",
+        short: "Province-driven PR streams matching local skills demand.",
+        details: {
+          intro:
+            "Canada's Provincial Nominee Programs (PNPs) allow provinces such as Ontario (OINP), British Columbia (BC PNP), Alberta (AAIP), Saskatchewan (SINP), Manitoba (MPNP), and Nova Scotia (NSNP) to nominate skilled workers whose occupations match regional labour needs. An Express Entry-aligned provincial nomination adds +600 CRS points—virtually guaranteeing an Invitation to Apply in the next round.",
+          sections: [
+            {
+              heading: "Top Provincial Streams for Indian Applicants",
+              paragraphs: [
+                "**Ontario (OINP) Human Capital Priorities:** Targets Tech, Healthcare, and Skilled Trades profiles directly from the Express Entry pool.",
+                "**Saskatchewan (SINP) Occupation In-Demand / Express Entry:** Uses its own 100-point grid and doesn't require a job offer for eligible occupations.",
+                "**Alberta (AAIP) & Nova Scotia (NSNP):** Periodic targeted draws for healthcare, construction, tech, and in-demand sectors.",
+              ],
+            },
+          ],
+          why7Wings: [
+            "Active monitoring of provincial draw cut-offs, occupation lists, and Expression of Interest windows.",
+            "Complete PNP + federal Express Entry coordination from ECA to PR landing.",
+          ],
+          faqs: [
+            { q: "How many CRS points does a PNP nomination add?", a: "An Express Entry-aligned provincial nomination adds +600 CRS points to your profile." },
+            { q: "Can I apply for PNP without a Canadian job offer?", a: "Yes. Several enhanced PNP streams (including OINP Human Capital Priorities and SINP Express Entry / Occupation In-Demand) do not require a job offer." },
+          ],
+        },
+      },
       { slug: "canada-pr", title: "Canada PR", short: "Permanent residency strategy across federal and provincial routes." },
       { slug: "canada-fswp", title: "Federal Skilled Worker Program", short: "Points-based PR for qualified professionals abroad." },
       { slug: "canada-cec", title: "Canadian Experience Class", short: "PR for those with skilled Canadian work experience." },
@@ -1681,7 +1864,42 @@ export const COUNTRY_PROGRAMS: CountryGroup[] = [
       { slug: "uk-graduate-route", title: "Graduate Route Visa", short: "Two-year post-study work permit after a UK degree." },
       { slug: "uk-student-visa", title: "UK Student Visa", short: "Study at licensed UK universities and colleges." },
       { slug: "uk-innovator-founder-visa", title: "Innovator Founder Visa", short: "Build an endorsed innovative business in the UK." },
-      { slug: "uk-global-talent-visa", title: "Global Talent Visa", short: "Fast-track for leaders in tech, science, arts and academia." },
+      {
+        slug: "uk-global-talent-visa",
+        title: "Global Talent Visa",
+        short: "Fast-track for leaders in tech, science, arts and academia.",
+        details: {
+          intro:
+            "The UK Global Talent Visa is designed for established leaders and emerging leaders (Exceptional Talent or Exceptional Promise) in digital technology, academia/research, and arts & culture. Unlike the Skilled Worker route, it requires no UK job offer or employer sponsorship, offers full work and self-employment flexibility, and provides an accelerated 3-year or 5-year path to Indefinite Leave to Remain (settlement).",
+          sections: [
+            {
+              heading: "Who Can Apply for the UK Global Talent Visa",
+              paragraphs: [
+                "**Digital Technology (Tech Nation / endorsing body):** Founders, CTOs, product leaders, senior software/AI engineers, and data specialists demonstrating innovation and sector impact.",
+                "**Academia & Research:** Eligible fellowship holders, peer-reviewed researchers, and academic leaders endorsed via UKRI, Royal Society, or British Academy.",
+                "**Prestigious Prizes Route:** Recipients of qualifying international awards can apply directly without separate endorsement.",
+              ],
+            },
+            {
+              heading: "Endorsement & Visa Evidence",
+              paragraphs: [
+                "**3 Recommendation Letters:** Written by recognised senior figures in your field detailing your achievements and impact.",
+                "**Up to 10 Evidence Documents:** Demonstrating mandatory and optional criteria—commercial impact, open-source/product leadership, speaking engagements, publications, or awards.",
+                "**Stage 1 Endorsement + Stage 2 Visa:** Once endorsed, apply for entry clearance for 1–5 years (with dependents permitted).",
+              ],
+            },
+          ],
+          why7Wings: [
+            "Structured evidence-mapping against Tech Nation / endorsing body criteria before drafting.",
+            "Detailed personal-statement and recommender-briefing review from our senior Hyderabad team.",
+            "Clean Stage 2 visa filing including Immigration Health Surcharge and dependent applications.",
+          ],
+          faqs: [
+            { q: "Do I need a UK job offer for the Global Talent Visa?", a: "No. The Global Talent Visa does not require a sponsored job offer—you can work for any employer, switch roles freely, or build your own company in the UK." },
+            { q: "How long does it take to get settlement (ILR) on Global Talent?", a: "Exceptional Talent endorsees can qualify for Indefinite Leave to Remain after 3 years (or 5 years under Exceptional Promise), subject to UK residence rules." },
+          ],
+        },
+      },
       { slug: "uk-family-visa", title: "Family Visa", short: "Join a UK partner, parent or child under appendix FM rules." },
       { slug: "uk-visitor-visa", title: "UK Visitor Visa", short: "Short-stay visa for tourism, business and family visits." },
     ],

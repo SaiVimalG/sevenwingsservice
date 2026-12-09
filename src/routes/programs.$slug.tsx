@@ -7,6 +7,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { BlogContactForm } from "@/components/forms/Forms";
 import { findProgram, SITE, type CountryGroup, type Program } from "@/lib/site";
+import { PROGRAM_REDIRECTS, breadcrumbJsonLd, faqJsonLd, resolveProgramLink, toAbsoluteUrl } from "@/lib/seo";
 
 function slugify(s: string) {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -16,32 +17,74 @@ type LoaderData = { country: CountryGroup; program: Program };
 
 export const Route = createFileRoute("/programs/$slug")({
   loader: ({ params }) => {
-    if (params.slug === "germany-opportunity-card") throw redirect({ to: "/services/$slug", params: { slug: "germany-opportunity-card" }, statusCode: 301 });
+    const canonical = PROGRAM_REDIRECTS[params.slug];
+    if (canonical) {
+      throw redirect({ to: canonical.to, params: { slug: canonical.slug }, statusCode: 301 });
+    }
     const match = findProgram(params.slug);
     if (!match) throw notFound();
     return match;
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return {};
+    if (!loaderData) {
+      return {
+        meta: [
+          { title: "Program not found | 7 Wings Immigration" },
+          { name: "robots", content: "noindex" },
+        ],
+      };
+    }
     const { country, program } = loaderData;
-    const title = `${program.title} from Hyderabad — ${country.country} | 7 Wings Immigration`;
+    const isRich = Boolean(program.details);
+    const title = `${program.title} from Hyderabad — ${country.country} | 7 Wings`;
     const desc = `${program.short} 7 Wings Immigration (Hyderabad) helps Indian applicants apply for the ${program.title} with end-to-end documentation, points scoring and lodgement support.`;
-    const url = `https://www.7wingsimmigration.com/programs/${program.slug}`;
+    const path = `/programs/${program.slug}`;
+    const url = `https://www.7wingsimmigration.com${path}`;
+    const image = toAbsoluteUrl(country.image);
+    const scripts = [
+      breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Services", path: "/services" },
+        { name: program.title, path },
+      ]),
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: program.title,
+          serviceType: program.title,
+          provider: {
+            "@type": "Organization",
+            name: "7 Wings Immigration",
+            url: "https://www.7wingsimmigration.com",
+            address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressRegion: "Telangana", addressCountry: "IN" },
+          },
+          areaServed: ["Hyderabad", "Telangana", "India", country.country],
+          description: desc,
+          url,
+        }),
+      },
+      ...(program.details?.faqs?.length ? [faqJsonLd(program.details.faqs)] : []),
+    ];
     return {
       meta: [
         { title },
         { name: "description", content: desc },
+        // Keep thin stub pages out of Google's index to prevent Soft 404 and crawl-budget dilution.
+        ...(!isRich ? [{ name: "robots", content: "noindex, follow" }] : []),
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
         { property: "og:url", content: url },
         { property: "og:type", content: "article" },
-        ...(country.image.startsWith("https://") ? [{ property: "og:image", content: country.image }] : []),
+        { property: "og:image", content: image },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: desc },
-        ...(country.image.startsWith("https://") ? [{ name: "twitter:image", content: country.image }] : []),
+        { name: "twitter:image", content: image },
         { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [{ rel: "canonical", href: url }],
+      scripts,
     };
   },
   component: ProgramPage,
@@ -369,11 +412,13 @@ function ProgramPage() {
               <h2 className="mt-3 font-display text-3xl font-bold text-navy-deep md:text-4xl">Explore related pathways.</h2>
             </Reveal>
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {related.map((p: Program, i: number) => (
+              {related.map((p: Program, i: number) => {
+                const target = resolveProgramLink(p.slug);
+                return (
                 <Reveal key={p.slug} delay={i * 0.05}>
                   <Link
-                    to={p.slug === "germany-opportunity-card" ? "/services/$slug" : "/programs/$slug"}
-                    params={{ slug: p.slug }}
+                    to={target.to}
+                    params={{ slug: target.slug }}
                     className="group block h-full rounded-2xl border border-black/5 bg-white p-6 transition-all hover:-translate-y-1 hover:shadow-gold"
                   >
                     <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-deep">{country.country}</p>
@@ -384,7 +429,8 @@ function ProgramPage() {
                     </span>
                   </Link>
                 </Reveal>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>

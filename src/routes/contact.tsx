@@ -4,20 +4,23 @@ import { PageShell, PageHero } from "@/components/layout/PageShell";
 import { Reveal } from "@/components/motion/Reveal";
 import { ContactForm } from "@/components/forms/Forms";
 import { SITE, BRANCHES } from "@/lib/site";
+import { breadcrumbJsonLd, socialImageMeta } from "@/lib/seo";
 import { useState } from "react";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact 7 Wings Immigration Hyderabad | Call, Visit or Enquire" },
+      { title: "Contact 7 Wings Immigration Hyderabad | 7 Wings" },
       { name: "description", content: "Talk to Hyderabad's best immigration consultants. Visit our Hi-Tech City, Madhapur office, call us, or send an enquiry — free 30-min consultation with a senior counsellor." },
       { property: "og:title", content: "Contact 7 Wings Immigration | Hyderabad Office" },
-      { property: "og:description", content: "Hi-Tech City, Madhapur, Hyderabad office, phone, email and online enquiry form for Germany, Australia, Canada and UK visa support." },
+      { property: "og:description", content: "Hyderabad office, phone, email and enquiry form for Germany, Australia, Canada, UK and JSS visa support." },
       { property: "og:url", content: "https://www.7wingsimmigration.com/contact" },
+      ...socialImageMeta(),
       { name: "twitter:title", content: "Contact 7 Wings Immigration Hyderabad" },
       { name: "twitter:description", content: "Visit, call or enquire — free 30-min consultation in Hi-Tech City, Madhapur, Hyderabad." },
     ],
     links: [{ rel: "canonical", href: "https://www.7wingsimmigration.com/contact" }],
+    scripts: [breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])],
   }),
   component: Contact,
 });

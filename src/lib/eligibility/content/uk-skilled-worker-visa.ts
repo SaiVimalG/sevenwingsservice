@@ -6,7 +6,7 @@ export const ukSkilledWorkerVisa: CalculatorConfig = {
   countryFlag: "🇬🇧",
   badge: "🇬🇧 Free UK Immigration Assessment",
   seoTitle:
-    "UK Skilled Worker Visa Eligibility Calculator 2026 | Free Points Assessment | 7 Wings Immigration",
+    "UK Skilled Worker Visa Calculator 2026 | 7 Wings",
   metaDescription:
     "Check your eligibility for the UK Skilled Worker Visa with the free calculator from 7 Wings Immigration. Instantly assess sponsorship requirements, English language eligibility, tradeable points, and Skilled Worker Visa qualification.",
   h1: "United Kingdom Skilled Worker Visa Eligibility Calculator",

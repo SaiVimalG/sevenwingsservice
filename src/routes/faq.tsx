@@ -7,10 +7,10 @@ import { FAQS } from "@/lib/site";
 export const Route = createFileRoute("/faq")({
   head: () => ({
     meta: [
-      { title: "Immigration FAQs Hyderabad | 7 Wings Immigration" },
-      { name: "description", content: "Hyderabad's most-asked immigration questions answered — Germany Opportunity Card, Australia PR, Canada PR, JSS, eligibility, fees and timelines, by 7 Wings consultants." },
-      { property: "og:title", content: "Immigration FAQs | 7 Wings Immigration Hyderabad" },
-      { property: "og:description", content: "Common questions about migration, eligibility, fees and timelines — answered by Hyderabad's senior immigration consultants." },
+      { title: "Immigration FAQs: Visa Fees, Timelines & Eligibility | 7 Wings" },
+      { name: "description", content: "Answers to top Hyderabad visa questions: Germany Opportunity Card 2026 funds, Australia & Canada PR timelines, transparent fees & refund policy." },
+      { property: "og:title", content: "Immigration FAQs: Fees, Timelines & Eligibility | 7 Wings" },
+      { property: "og:description", content: "Answers to top visa questions on Germany Opportunity Card, Australia PR, Canada PR, fees and timelines from Hyderabad's senior consultants." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:image", content: `https://www.7wingsimmigration.com${sharingPhoto.url}` },

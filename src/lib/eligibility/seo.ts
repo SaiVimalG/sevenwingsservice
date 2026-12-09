@@ -1,4 +1,5 @@
 import type { CalculatorConfig } from "./types";
+import { socialImageMeta } from "@/lib/seo";
 
 const BASE = "https://www.7wingsimmigration.com";
 
@@ -47,6 +48,7 @@ export function buildHead(cfg: CalculatorConfig) {
       { property: "og:url", content: absUrl },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "7 Wings Immigration" },
+      ...socialImageMeta(),
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: cfg.seoTitle },
       { name: "twitter:description", content: cfg.metaDescription },

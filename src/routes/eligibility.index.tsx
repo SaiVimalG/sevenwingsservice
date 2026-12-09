@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Calculator } from "lucide-react";
+import { ArrowRight, CheckCircle2, Calculator, Search } from "lucide-react";
 import { PageShell, PageHero } from "@/components/layout/PageShell";
+import { breadcrumbJsonLd, socialImageMeta } from "@/lib/seo";
 
 const CALCS = [
   {
@@ -43,15 +45,37 @@ export const Route = createFileRoute("/eligibility/")({
       { property: "og:title", content: "Free Immigration Eligibility Calculators | 7 Wings Hyderabad" },
       { property: "og:description", content: "Instant points calculators for Australia, Canada, Germany and UK — built by Hyderabad's senior immigration consultants." },
       { property: "og:url", content: "https://www.7wingsimmigration.com/eligibility" },
+      ...socialImageMeta(),
       { name: "twitter:title", content: "Free PR & Visa Eligibility Calculators | 7 Wings Hyderabad" },
       { name: "twitter:description", content: "Score your Australia, Canada, Germany or UK migration profile in seconds." },
     ],
     links: [{ rel: "canonical", href: "https://www.7wingsimmigration.com/eligibility" }],
+    scripts: [breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Eligibility Calculators", path: "/eligibility" }])],
   }),
   component: EligibilityHub,
 });
 
+const LOOKUP_TOOLS = [
+  {
+    name: "Germany Shortage Occupation List (Mangelberufe)",
+    desc: "Search official ISCO-08 codes to earn +1 Chancenkarte point and lower EU Blue Card thresholds.",
+    href: "/germany/shortage-occupations",
+    badge: "Germany 🇩🇪",
+  },
+  {
+    name: "Canada NOC 2021 & TEER Finder",
+    desc: "Search 500+ official 5-digit NOC codes and TEER 0–5 levels for Express Entry & PNP.",
+    href: "/canada/noc-finder",
+    badge: "Canada 🇨🇦",
+  },
+];
+
 function EligibilityHub() {
+  const [selectedCountry, setSelectedCountry] = useState("All");
+  const groups = selectedCountry === "All"
+    ? CALCS
+    : CALCS.filter((g) => g.group.startsWith(selectedCountry));
+
   return (
     <PageShell>
       <PageHero
@@ -60,8 +84,26 @@ function EligibilityHub() {
         subtitle="Pick a country and program — get a real-time eligibility score, personalised recommendations and an expert assessment."
       />
       <section className="bg-background py-10 md:py-12">
-        <div className="mx-auto max-w-[1200px] px-6 space-y-14">
-          {CALCS.map((g) => (
+        <div className="mx-auto max-w-[1200px] px-6 space-y-12">
+          {/* Country quick filter */}
+          <div className="flex flex-wrap items-center gap-2">
+            {["All", "Germany", "Australia", "Canada", "United Kingdom"].map((country) => (
+              <button
+                key={country}
+                type="button"
+                onClick={() => setSelectedCountry(country)}
+                className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${
+                  selectedCountry === country
+                    ? "border-gold bg-gold text-navy-deep shadow-sm"
+                    : "border-border bg-card text-foreground hover:border-gold/60"
+                }`}
+              >
+                {country}
+              </button>
+            ))}
+          </div>
+
+          {groups.map((g) => (
             <div key={g.group}>
               <h2 className="font-display text-2xl font-bold text-foreground md:text-3xl">{g.group}</h2>
               <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -89,6 +131,34 @@ function EligibilityHub() {
               </div>
             </div>
           ))}
+
+          {/* Occupation & shortage lookup tools */}
+          <div>
+            <h2 className="font-display text-2xl font-bold text-foreground md:text-3xl">Occupation &amp; Shortage Lookup Tools</h2>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              {LOOKUP_TOOLS.map((t) => (
+                <Link
+                  key={t.href}
+                  to={t.href}
+                  className="group flex items-start gap-4 rounded-2xl border bg-card p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-gold/50 hover:shadow-elegant"
+                >
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy-deep text-gold">
+                    <Search className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <span className="inline-block rounded-full bg-gold/15 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-gold-deep">
+                      {t.badge}
+                    </span>
+                    <h3 className="mt-2 font-display text-lg font-semibold text-foreground">{t.name}</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">{t.desc}</p>
+                    <div className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-gold-deep">
+                      Open lookup tool <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
 
           <div className="rounded-2xl border bg-muted/40 p-6 text-sm text-muted-foreground md:text-base">
             <p className="font-semibold text-foreground">Not sure which program fits?</p>

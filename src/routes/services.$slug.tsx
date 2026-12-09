@@ -8,6 +8,7 @@ import { BlogContactForm } from "@/components/forms/Forms";
 import { GermanyOpportunityGuide, GermanyArticleLinks } from "@/components/GermanyOpportunityGuide";
 import germanySharingPhoto from "@/assets/germany-opportunity-card.jpg.asset.json";
 import { SERVICE_MAP, SERVICES, type Service, type ServiceSlug } from "@/lib/site";
+import { breadcrumbJsonLd, faqJsonLd, toAbsoluteUrl } from "@/lib/seo";
 
 const TOC = [
   { id: "whats-included", label: "What's included" },
@@ -24,8 +25,17 @@ export const Route = createFileRoute("/services/$slug")({
   },
   head: ({ loaderData }) => {
     const s = loaderData?.service;
-    if (!s) return {};
-    const image = s.slug === "germany-opportunity-card" ? `https://www.7wingsimmigration.com${germanySharingPhoto.url}` : s.image;
+    if (!s) {
+      return {
+        meta: [
+          { title: "Programme not found | 7 Wings Immigration" },
+          { name: "robots", content: "noindex" },
+        ],
+      };
+    }
+    const image = toAbsoluteUrl(
+      s.slug === "germany-opportunity-card" ? germanySharingPhoto.url : s.image,
+    );
     const url = `https://www.7wingsimmigration.com/services/${s.slug}`;
     return {
       meta: [
@@ -35,31 +45,39 @@ export const Route = createFileRoute("/services/$slug")({
         { property: "og:description", content: s.metaDescription },
         { property: "og:url", content: url },
         { property: "og:type", content: "article" },
-        ...(image.startsWith("https://") ? [{ property: "og:image", content: image }] : []),
+        { property: "og:image", content: image },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: s.metaTitle },
         { name: "twitter:description", content: s.metaDescription },
-        ...(image.startsWith("https://") ? [{ name: "twitter:image", content: image }] : []),
+        { name: "twitter:image", content: image },
       ],
       links: [{ rel: "canonical", href: url }],
-      scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://www.7wingsimmigration.com/" }, { "@type": "ListItem", position: 2, name: "Services", item: "https://www.7wingsimmigration.com/services" }, { "@type": "ListItem", position: 3, name: s.title, item: url }] }) }, {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: s.title,
-          serviceType: s.title,
-          provider: {
-            "@type": "Organization",
-            name: "7 Wings Immigration",
-            url: "https://www.7wingsimmigration.com",
-            address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressRegion: "Telangana", addressCountry: "IN" },
-          },
-          areaServed: ["Hyderabad", "Telangana", "India", s.country],
-          description: s.metaDescription,
-          url,
-        }),
-      }],
+      scripts: [
+        breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+          { name: s.title, path: `/services/${s.slug}` },
+        ]),
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: s.title,
+            serviceType: s.title,
+            provider: {
+              "@type": "Organization",
+              name: "7 Wings Immigration",
+              url: "https://www.7wingsimmigration.com",
+              address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressRegion: "Telangana", addressCountry: "IN" },
+            },
+            areaServed: ["Hyderabad", "Telangana", "India", s.country],
+            description: s.metaDescription,
+            url,
+          }),
+        },
+        ...(s.faqs.length > 0 ? [faqJsonLd(s.faqs)] : []),
+      ],
     };
   },
   component: ServiceDetail,
@@ -133,7 +151,40 @@ function ServiceDetail() {
               </ul>
             </details>
 
-            {isGermany && <div className="mb-12"><GermanyOpportunityGuide /></div>}
+            {isGermany && (
+              <div className="mb-12 space-y-10">
+                <GermanyOpportunityGuide />
+                <section aria-labelledby="chancenkarte-points-table" className="rounded-3xl border border-black/5 bg-cream/60 p-6 md:p-8">
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">2026 Chancenkarte Matrix</p>
+                  <h2 id="chancenkarte-points-table" className="mt-2 font-display text-2xl font-bold text-navy-deep md:text-3xl">
+                    Germany Opportunity Card Points System (Minimum 6 Points)
+                  </h2>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    If your degree is not fully recognised in Germany (Option 1), you qualify under Option 2 by meeting basic requirements (recognised qualification + A1 German or B2 English + €1,091/month funds) and scoring at least 6 points:
+                  </p>
+                  <div className="mt-5 overflow-x-auto rounded-2xl border border-black/5 bg-white">
+                    <table className="w-full text-left text-sm">
+                      <thead className="border-b border-black/5 bg-navy-deep/5 text-xs uppercase tracking-wider text-navy-deep">
+                        <tr>
+                          <th className="px-4 py-3 font-semibold">Criteria</th>
+                          <th className="px-4 py-3 font-semibold">Requirement</th>
+                          <th className="px-4 py-3 font-semibold">Points</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-black/5 text-muted-foreground">
+                        <tr><td className="px-4 py-3 font-medium text-navy-deep">Partial Qualification Recognition</td><td className="px-4 py-3">Foreign qualification partially recognised by ZAB/authority</td><td className="px-4 py-3 font-semibold text-navy-deep">4 pts</td></tr>
+                        <tr><td className="px-4 py-3 font-medium text-navy-deep">Work Experience</td><td className="px-4 py-3">5+ yrs in last 7 yrs / 2+ yrs in last 5 yrs</td><td className="px-4 py-3 font-semibold text-navy-deep">3 / 2 pts</td></tr>
+                        <tr><td className="px-4 py-3 font-medium text-navy-deep">German Language</td><td className="px-4 py-3">B2+ / B1 / A2 level certificate</td><td className="px-4 py-3 font-semibold text-navy-deep">3 / 2 / 1 pt</td></tr>
+                        <tr><td className="px-4 py-3 font-medium text-navy-deep">Age</td><td className="px-4 py-3">Under 35 / 35–40 years</td><td className="px-4 py-3 font-semibold text-navy-deep">2 / 1 pt</td></tr>
+                        <tr><td className="px-4 py-3 font-medium text-navy-deep">English Language</td><td className="px-4 py-3">C1 level or native proficiency</td><td className="px-4 py-3 font-semibold text-navy-deep">1 pt</td></tr>
+                        <tr><td className="px-4 py-3 font-medium text-navy-deep">Shortage Occupation</td><td className="px-4 py-3">Listed Mangelberuf (IT, engineering, healthcare, trades)</td><td className="px-4 py-3 font-semibold text-navy-deep">1 pt</td></tr>
+                        <tr><td className="px-4 py-3 font-medium text-navy-deep">Previous Stay / Partner</td><td className="px-4 py-3">6+ months legal stay in Germany OR eligible applying spouse</td><td className="px-4 py-3 font-semibold text-navy-deep">1 pt each</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              </div>
+            )}
 
             <section id="whats-included" className="scroll-mt-28">
               <Reveal><h2 className="font-display text-3xl font-bold text-navy-deep md:text-4xl">What's included.</h2></Reveal>
@@ -234,9 +285,9 @@ function ServiceDetail() {
 
               <div className="rounded-2xl border border-gold/30 bg-white p-5 shadow-[0_15px_40px_-25px_rgba(13,46,125,0.18)]">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-deep">Talk to a consultant</p>
-                <h4 className="mt-1 font-display text-lg font-bold leading-tight text-navy-deep">
+                <p className="mt-1 font-display text-lg font-bold leading-tight text-navy-deep">
                   Free 15-min eligibility call
-                </h4>
+                </p>
                 <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                   Share your details — a senior counsellor will call you back.
                 </p>

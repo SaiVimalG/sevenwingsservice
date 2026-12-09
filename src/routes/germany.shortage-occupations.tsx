@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import {
   Search,
   X,
@@ -10,10 +10,14 @@ import {
   ExternalLink,
   Briefcase,
   GraduationCap,
+  Copy,
+  Check,
 } from "lucide-react";
+import { toast } from "sonner";
 import { PageShell, PageHero } from "@/components/layout/PageShell";
 import { SITE } from "@/lib/site";
 import { RelatedLinks } from "@/components/RelatedLinks";
+import { socialImageMeta } from "@/lib/seo";
 import shortageData from "@/data/germany-shortage-occupations.json";
 
 type Job = {
@@ -85,13 +89,14 @@ export const Route = createFileRoute("/germany/shortage-occupations")({
     };
     return {
       meta: [
-        { title: "Germany Shortage Occupation List 2025 — Check Your Job (Free Search)" },
+        { title: "Germany Shortage Occupation List 2026 | 7 Wings" },
         { name: "description", content: "Check the official Germany shortage occupation list (Mangelberufe) free. Search ISCO-08 codes for the Opportunity Card (Chancenkarte) and EU Blue Card." },
-        { name: "keywords", content: "germany shortage occupation list, mangelberufe 2024, chancenkarte shortage occupation, opportunity card shortage list, eu blue card shortage occupation, isco 08 germany" },
-        { property: "og:title", content: "Germany Shortage Occupation List 2025 — Mangelberufe Search" },
+        { name: "keywords", content: "germany shortage occupation list, mangelberufe 2026, chancenkarte shortage occupation, opportunity card shortage list, eu blue card shortage occupation, isco 08 germany" },
+        { property: "og:title", content: "Germany Shortage Occupation List 2026 — Mangelberufe Search" },
         { property: "og:description", content: "Search the official German shortage occupation list by job title or ISCO code. Free tool by 7 Wings Immigration." },
         { property: "og:url", content: URL_BASE },
         { property: "og:type", content: "website" },
+        ...socialImageMeta(),
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: "Germany Shortage Occupation List — Check Your Job" },
         { name: "twitter:description", content: "Instantly check if your profession is a German shortage occupation for the Opportunity Card and EU Blue Card." },
@@ -110,7 +115,24 @@ export const Route = createFileRoute("/germany/shortage-occupations")({
 function ShortageOccupationsPage() {
   const [q, setQ] = useState("");
   const [field, setField] = useState("all");
+  const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const dq = useDeferredValue(q);
+
+  const copyIsco = async (job: Job) => {
+    try {
+      await navigator.clipboard.writeText(`ISCO ${job.code} — ${job.title}`);
+      setCopiedCode(job.code);
+      toast.success(`Copied ISCO ${job.code}`);
+      setTimeout(() => setCopiedCode(null), 1800);
+    } catch {
+      toast.error("Could not copy ISCO code.");
+    }
+  };
+
+  useEffect(() => {
+    const initialQ = new URLSearchParams(window.location.search).get("q");
+    if (initialQ) setQ(initialQ);
+  }, []);
 
   const results = useMemo(() => {
     const needle = dq.trim().toLowerCase();
@@ -142,7 +164,7 @@ function ShortageOccupationsPage() {
     <PageShell>
       <PageHero
         eyebrow="Germany Immigration Tool"
-        title="Germany Shortage Occupation List 2025"
+        title="Germany Shortage Occupation List 2026"
         subtitle="Check instantly whether your profession is a German shortage occupation (Mangelberuf) for the Opportunity Card and EU Blue Card."
       />
 
@@ -212,6 +234,18 @@ function ShortageOccupationsPage() {
                 {f}
               </button>
             ))}
+            {(q || field !== "all") && (
+              <button
+                type="button"
+                onClick={() => {
+                  setQ("");
+                  setField("all");
+                }}
+                className="rounded-full border border-black/15 bg-white px-3 py-1.5 text-xs font-semibold text-navy-deep hover:border-gold"
+              >
+                Clear filters
+              </button>
+            )}
             <span className="ml-1 text-sm text-muted-foreground">{results.length} occupations</span>
           </div>
         </div>
@@ -259,6 +293,16 @@ function ShortageOccupationsPage() {
                 Try a broader keyword or clear the filters. You can still qualify for the Opportunity Card without a shortage occupation —{" "}
                 <Link to="/book-consultation" className="font-semibold underline">talk to our team</Link>.
               </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setQ("");
+                  setField("all");
+                }}
+                className="mt-4 rounded-full border border-black/15 px-4 py-2 text-xs font-semibold hover:border-gold"
+              >
+                Reset search &amp; filters
+              </button>
             </div>
           ) : (
             <div className="space-y-6">
@@ -266,16 +310,32 @@ function ShortageOccupationsPage() {
                 <div key={groupLabel} className="overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm">
                   <div className="flex flex-wrap items-center justify-between gap-2 bg-cream/60 px-4 py-3">
                     <h3 className="text-sm font-semibold text-navy-deep">{groupLabel}</h3>
-                    <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${FIELD_BADGE[jobs[0].field] ?? "bg-slate-100 text-slate-800"}`}>
-                      {jobs[0].field}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="rounded-full bg-gold/20 px-2 py-0.5 text-[11px] font-semibold text-navy-deep">
+                        +1 Chancenkarte pt
+                      </span>
+                      <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${FIELD_BADGE[jobs[0].field] ?? "bg-slate-100 text-slate-800"}`}>
+                        {jobs[0].field}
+                      </span>
+                    </div>
                   </div>
                   <table className="w-full text-sm">
                     <tbody>
                       {jobs.map((j) => (
-                        <tr key={j.code} className="border-t border-black/5">
-                          <td className="w-24 px-4 py-3 font-mono font-semibold">{j.code}</td>
+                        <tr key={j.code} className="border-t border-black/5 hover:bg-cream/25">
+                          <td className="w-24 px-4 py-3 font-mono font-semibold text-navy-deep">{j.code}</td>
                           <td className="px-4 py-3">{j.title}</td>
+                          <td className="w-24 px-4 py-3 text-right">
+                            <button
+                              type="button"
+                              onClick={() => copyIsco(j)}
+                              aria-label={`Copy ISCO code ${j.code}`}
+                              className="inline-flex items-center gap-1 rounded-full border border-black/10 px-2.5 py-1 text-xs font-medium text-muted-foreground transition hover:border-gold hover:text-navy-deep"
+                            >
+                              {copiedCode === j.code ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
+                              {copiedCode === j.code ? "Copied" : "Copy"}
+                            </button>
+                          </td>
                         </tr>
                       ))}
                     </tbody>

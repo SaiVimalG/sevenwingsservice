@@ -17,10 +17,11 @@ export const Route = createFileRoute("/blog/$slug")({
       // ignore
     }
     if (!category) category = BLOG_MAP[params.slug]?.category;
-    if (!category) throw redirect({ to: "/blog" });
+    if (!category) throw redirect({ to: "/blog", statusCode: 301 });
     throw redirect({
       to: "/blog/$country/$slug",
       params: { country: slugify(category), slug: params.slug },
+      statusCode: 301,
     });
   },
   component: () => null,

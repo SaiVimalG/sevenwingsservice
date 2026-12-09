@@ -17,21 +17,22 @@ import teamImg960 from "@/assets/team-960.webp.asset.json";
 import realStoriesVideo from "@/assets/happy-client.mp4.asset.json";
 import realStoriesPoster from "@/assets/happy-client-poster.jpg.asset.json";
 import germanyImg from "@/assets/germany.webp";
+import { faqJsonLd } from "@/lib/seo";
 
 const OG_IMAGE = "https://www.7wingsimmigration.com" + sharingPhoto.url;
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Immigration Consultants in Hyderabad | 7 Wings Immigration" },
-      { name: "description", content: "Immigration consultants in Hyderabad — senior-led visas & PR for Germany, Australia, Canada, UK and JSS. Eligibility checks and document support." },
-      { property: "og:title", content: "Immigration Consultants in Hyderabad | 7 Wings Immigration" },
-      { property: "og:description", content: "Immigration consultants in Hyderabad. Free profile evaluation across Germany, Australia, Canada, UK and JSS pathways." },
+      { title: "Best Immigration Consultancy in Hyderabad | 7 Wings" },
+      { name: "description", content: "Best immigration consultancy in Hyderabad (HITEC City, Madhapur) — senior-led Germany Opportunity Card, Australia PR, Canada PR, UK & JSS visa guidance." },
+      { property: "og:title", content: "Best Immigration Consultancy in Hyderabad | 7 Wings Immigration" },
+      { property: "og:description", content: "Best immigration consultancy in Hyderabad. Free profile evaluation for Germany Opportunity Card, Australia PR, Canada PR, UK and JSS pathways." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "https://www.7wingsimmigration.com/" },
       { property: "og:image", content: OG_IMAGE },
-      { name: "twitter:title", content: "Immigration Consultants in Hyderabad | 7 Wings" },
+      { name: "twitter:title", content: "Best Immigration Consultancy in Hyderabad | 7 Wings" },
       { name: "twitter:description", content: "Immigration consultants in Hyderabad — Germany, Australia, Canada, UK, JSS." },
       { name: "twitter:image", content: OG_IMAGE },
     ],
@@ -39,6 +40,7 @@ export const Route = createFileRoute("/")({
       { rel: "canonical", href: "https://www.7wingsimmigration.com/" },
       { rel: "preload", as: "image", href: hero768Img },
     ],
+    scripts: [faqJsonLd(FAQS.slice(0, 5))],
   }),
   component: Home,
 });
@@ -48,6 +50,7 @@ function Home() {
     <PageShell>
       <Hero />
       <About />
+      <GermanyAndToolsSpotlight />
       <FeaturedServices />
       <NumberedServices />
       <Testimonials />
@@ -84,6 +87,9 @@ function Hero() {
             </p>
           </Reveal>
           <h1 className="mt-6 font-display text-4xl font-bold leading-[1.04] sm:text-5xl md:text-7xl">
+            <span className="mb-3 block font-sans text-xs font-semibold uppercase tracking-[0.2em] text-gold-soft sm:text-sm">
+              Best Immigration Consultancy in Hyderabad
+            </span>
             <RevealWords text="From Eligibility" />
             <br />
             <span className="text-gradient-gold"><RevealWords text="to Landing —" /></span>
@@ -183,6 +189,87 @@ function About() {
               Get Started <ArrowRight className="h-4 w-4" />
             </Link>
           </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── Germany Opportunity Card & Free Tools Spotlight (internal link hub) ───────── */
+function GermanyAndToolsSpotlight() {
+  const links = [
+    {
+      to: "/germany-opportunity-card-hyderabad",
+      badge: "Hyderabad Desk",
+      title: "Germany Opportunity Card Consultants in Hyderabad",
+      desc: "In-person Chancenkarte scoring, ZAB/ANABIN recognition & blocked account support in HITEC City, backed by our Essen branch.",
+    },
+    {
+      to: "/services/germany-opportunity-card",
+      badge: "2026 Guide",
+      title: "Germany Opportunity Card (Chancenkarte)",
+      desc: "Complete 2026 eligibility rules, €1,091/mo blocked account checklist, 6-point routes & visa filing scope.",
+    },
+    {
+      to: "/eligibility/germany/opportunity-card-calculator",
+      badge: "Free Calculator",
+      title: "Chancenkarte Points Calculator",
+      desc: "Score your Germany Opportunity Card eligibility in under 60 seconds across age, degree, language & experience.",
+    },
+    {
+      to: "/germany/shortage-occupations",
+      badge: "ISCO-08 Search",
+      title: "Germany Shortage Occupation List",
+      desc: "Check if your profession qualifies as a Mangelberuf (+1 Chancenkarte point & lower EU Blue Card threshold).",
+    },
+    {
+      to: "/canada/noc-finder",
+      badge: "NOC 2021",
+      title: "Canada NOC Code Finder & CRS Tools",
+      desc: "Search 500+ TEER 0–5 occupations and run free Australia 189/190/491 & Canada PR eligibility calculators.",
+    },
+    {
+      to: "/blog",
+      badge: "Insights",
+      title: "2026 Visa & PR Guides",
+      desc: "Latest Chancenkarte rules, Germany job market guides, Express Entry draws & Australia state nominations.",
+    },
+  ];
+  return (
+    <section className="border-y border-black/5 bg-white py-12 md:py-14">
+      <div className="mx-auto max-w-[1200px] px-6">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-deep">Germany Opportunity Card &amp; Free Tools</p>
+            <h2 className="mt-2 font-display text-3xl font-bold text-navy-deep md:text-4xl">
+              Hyderabad's Dedicated <span className="text-gradient-gold">Chancenkarte</span> &amp; PR Resource Hub
+            </h2>
+          </div>
+          <Link to="/eligibility" className="inline-flex items-center gap-2 text-sm font-semibold text-navy-deep hover:text-gold-deep">
+            All eligibility calculators <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {links.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className="group flex flex-col justify-between rounded-2xl border border-black/5 bg-cream/40 p-6 transition-all hover:-translate-y-0.5 hover:border-gold/50 hover:bg-white hover:shadow-gold"
+            >
+              <div>
+                <span className="inline-block rounded-full bg-gold/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-deep">
+                  {item.badge}
+                </span>
+                <h3 className="mt-3 font-display text-lg font-bold text-navy-deep group-hover:text-gold-deep">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
+              </div>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-deep group-hover:text-gold-deep">
+                Explore <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
+          ))}
         </div>
       </div>
     </section>

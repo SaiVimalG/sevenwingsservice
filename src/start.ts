@@ -3,7 +3,7 @@ import { createStart, createMiddleware } from "@tanstack/react-start";
 import { renderErrorPage } from "./lib/error-page";
 import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
 import { adminEntryRedirect } from "@/lib/admin-domain";
-import { canonicalHostRedirect } from "@/lib/canonical-host";
+import { canonicalHostRedirect, legacySeoRedirect } from "@/lib/canonical-host";
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
   try {
@@ -28,6 +28,8 @@ const canonicalHostMiddleware = createMiddleware().server(async ({ next, request
     if (adminRedirect) return adminRedirect;
     const hostRedirect = canonicalHostRedirect(request);
     if (hostRedirect) return hostRedirect;
+    const legacyRedirect = legacySeoRedirect(request);
+    if (legacyRedirect) return legacyRedirect;
   } catch {
     // fall through to normal handling on any URL parsing issue
   }

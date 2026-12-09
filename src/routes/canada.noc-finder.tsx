@@ -10,11 +10,15 @@ import {
   MessageCircle,
   ExternalLink,
   ArrowRight,
+  Copy,
+  Check,
 } from "lucide-react";
+import { toast } from "sonner";
 import { PageShell, PageHero } from "@/components/layout/PageShell";
 import { SITE } from "@/lib/site";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { NOC_FINDER_RELATED } from "@/lib/related-links";
+import { socialImageMeta } from "@/lib/seo";
 import nocData from "@/data/noc-2021.json";
 
 type Noc = {
@@ -129,15 +133,16 @@ export const Route = createFileRoute("/canada/noc-finder")({
     };
     return {
       meta: [
-        { title: "Canada NOC Code 2025 — Find Your NOC & TEER (Free Search)" },
+        { title: "Canada NOC Code 2026 — Find Your NOC & TEER (Free Search)" },
         { name: "description", content: "Find your Canada NOC code & TEER level free. Search 500+ NOC 2021 occupations by job title or 5-digit code for Express Entry, PNP, work permit & Canada PR." },
         { name: "keywords", content: "canada noc code, noc code canada, canada noc 2021, noc code finder, teer category canada, noc code for express entry, find noc code canada, ircc noc code" },
-        { property: "og:title", content: "Canada NOC Code Finder 2025 — NOC 2021 & TEER Search" },
+        { property: "og:title", content: "Canada NOC Code Finder 2026 — NOC 2021 & TEER Search" },
         { property: "og:description", content: "Search 500+ Canada NOC 2021 codes. Find your NOC, TEER level & PR pathway in seconds — free tool by 7 Wings Immigration." },
         { property: "og:url", content: URL_BASE },
         { property: "og:type", content: "website" },
+        ...socialImageMeta(),
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: "Canada NOC Code Finder 2025 | NOC 2021 + TEER" },
+        { name: "twitter:title", content: "Canada NOC Code Finder 2026 | NOC 2021 + TEER" },
         { name: "twitter:description", content: "Instantly find your Canada NOC code, TEER level & PR pathway. Free NOC 2021 search tool." },
       ],
       links: [{ rel: "canonical", href: URL_BASE }],
@@ -171,6 +176,11 @@ function NocFinderPage() {
   const PAGE_SIZE = 10;
   const [selected, setSelected] = useState<Noc | null>(null);
   const dq = useDeferredValue(q);
+
+  useEffect(() => {
+    const initialQ = new URLSearchParams(window.location.search).get("q");
+    if (initialQ) setQ(initialQ);
+  }, []);
 
   const results = useMemo(() => {
     const needle = dq.trim().toLowerCase();
@@ -208,7 +218,7 @@ function NocFinderPage() {
     <PageShell>
       <PageHero
         eyebrow="Canada Immigration Tool"
-        title="Canada NOC Code Finder 2025"
+        title="Canada NOC Code Finder 2026"
         subtitle="Find your Canada NOC Code and TEER category in seconds. Free NOC 2021 search tool for Express Entry, PNP, LMIA and Canada PR applicants."
       />
 
@@ -239,64 +249,21 @@ function NocFinderPage() {
         </div>
       </section>
 
-      {/* SEO Intro */}
-      <section className="py-12">
-        <div className="mx-auto max-w-5xl space-y-10 px-6">
-          <div>
-            <h2 className="font-display text-2xl font-bold md:text-3xl">What is the Canada National Occupation Classification (NOC)?</h2>
-            <p className="mt-3 text-foreground/80">
-              The National Occupational Classification (NOC) is Canada's standardized framework organizing the labour market into roughly 500 occupations grouped by skill type and required training. IRCC uses NOC codes to evaluate every Canada PR, work permit, and post-graduation application — your code defines whether you qualify, which program fits, and how many CRS points you earn.
-            </p>
-          </div>
-
-          <div>
-            <h3 className="font-display text-xl font-semibold">How to find your NOC code</h3>
-            <ol className="mt-3 list-decimal space-y-2 pl-5 text-foreground/80">
-              <li>Type your real job title, keyword, or 5-digit code into the search box below.</li>
-              <li>Compare your day-to-day duties against the lead statement and main duties of each result.</li>
-              <li>Note the 5-digit NOC code and TEER category — that's what you submit to IRCC.</li>
-              <li>Confirm your work-experience letters describe the same duties listed in the NOC.</li>
-            </ol>
-          </div>
-
-          <div>
-            <h3 className="font-display text-xl font-semibold">What is TEER?</h3>
-            <p className="mt-3 text-foreground/80">
-              TEER (Training, Education, Experience, Responsibilities) replaced the older Skill Level system in November 2022. Each NOC code belongs to one of six TEER categories:
-            </p>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {[0, 1, 2, 3, 4, 5].map((t) => (
-                <div key={t} className={`rounded-lg border border-black/5 p-4 ${teerBadge(t)}`}>
-                  <div className="text-sm font-semibold">TEER {t}</div>
-                  <div className="text-xs opacity-80">{TEER_SHORT[t]}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <h3 className="font-display text-xl font-semibold">Why choosing the correct NOC code matters</h3>
-            <p className="mt-3 text-foreground/80">
-              The right code unlocks the right program: Express Entry (TEER 0–3), Provincial Nominee Programs, LMIA wage tiers, work permit categories, and post-graduation pathways. A wrong NOC can mean a refusal — or worse, a misrepresentation finding.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SEARCH */}
-      <section id="search" className="bg-cream/40 py-10">
+      {/* SEARCH & RESULTS — immediately above the fold */}
+      <section id="search" className="bg-cream/40 py-8 md:py-10">
         <div className="mx-auto max-w-5xl px-6">
           <div className="relative">
             <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Search occupation, NOC code or keyword…"
+              placeholder="Search occupation, 5-digit NOC code or keyword (e.g. software, nurse, 21231)…"
               aria-label="Search occupations"
               className="w-full rounded-2xl border border-black/10 bg-white py-4 pl-12 pr-12 text-base shadow-sm outline-none placeholder:text-black/40 focus:border-gold focus:ring-2 focus:ring-gold/30"
             />
             {q && (
               <button
+                type="button"
                 onClick={() => setQ("")}
                 aria-label="Clear search"
                 className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-2 hover:bg-black/5"
@@ -333,6 +300,19 @@ function NocFinderPage() {
                 </option>
               ))}
             </select>
+            {(q || teer !== "all" || broad !== "all") && (
+              <button
+                type="button"
+                onClick={() => {
+                  setQ("");
+                  setTeer("all");
+                  setBroad("all");
+                }}
+                className="rounded-lg border border-black/10 bg-white px-3 py-2 text-xs font-semibold text-navy-deep hover:border-gold"
+              >
+                Clear filters
+              </button>
+            )}
             <span className="text-sm text-muted-foreground">{results.length} occupations</span>
           </div>
         </div>
@@ -354,17 +334,57 @@ function NocFinderPage() {
             <div className="rounded-xl border border-dashed border-black/10 bg-white p-10 text-center">
               <p className="font-semibold">No occupations match your search</p>
               <p className="mt-1 text-sm text-muted-foreground">Try a broader keyword or clear the filters.</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setQ("");
+                  setTeer("all");
+                  setBroad("all");
+                }}
+                className="mt-4 rounded-full border border-black/10 px-4 py-2 text-xs font-semibold hover:border-gold"
+              >
+                Reset search &amp; filters
+              </button>
             </div>
           ) : (
             <>
-              <div className="overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm">
+              {/* Mobile card list */}
+              <div className="space-y-2.5 sm:hidden">
+                {pageRows.map((n) => (
+                  <button
+                    key={n.code}
+                    type="button"
+                    onClick={() => setSelected(n)}
+                    className="flex w-full items-center justify-between gap-3 rounded-xl border border-black/10 bg-white p-4 text-left shadow-sm transition active:scale-[0.99]"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="font-mono text-xs font-bold text-navy-deep">NOC {n.code}</span>
+                        <span className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${teerBadge(n.teer)}`}>
+                          TEER {n.teer}
+                        </span>
+                        {n.teer <= 3 && (
+                          <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+                            Express Entry
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-1.5 text-sm font-semibold text-foreground">{n.title}</p>
+                    </div>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+                  </button>
+                ))}
+              </div>
+
+              {/* Desktop table */}
+              <div className="hidden overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm sm:block">
                 <table className="w-full text-sm">
                   <thead className="bg-cream/60 text-left">
                     <tr>
                       <th className="px-4 py-3 font-semibold">TEER</th>
                       <th className="px-4 py-3 font-semibold">NOC Code</th>
                       <th className="px-4 py-3 font-semibold">Class Title</th>
-                      <th className="px-4 py-3" />
+                      <th className="px-4 py-3 text-right font-semibold">Details</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -375,9 +395,16 @@ function NocFinderPage() {
                         className="cursor-pointer border-t border-black/5 transition hover:bg-cream/40"
                       >
                         <td className="px-4 py-3">
-                          <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-semibold ${teerBadge(n.teer)}`}>
-                            TEER {n.teer}
-                          </span>
+                          <div className="flex items-center gap-1.5">
+                            <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-semibold ${teerBadge(n.teer)}`}>
+                              TEER {n.teer}
+                            </span>
+                            {n.teer <= 3 && (
+                              <span className="hidden rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 md:inline-flex">
+                                Express Entry
+                              </span>
+                            )}
+                          </div>
                         </td>
                         <td className="px-4 py-3 font-mono font-semibold">{n.code}</td>
                         <td className="px-4 py-3">{n.title}</td>
@@ -395,6 +422,50 @@ function NocFinderPage() {
               </div>
             </>
           )}
+        </div>
+      </section>
+
+      {/* SEO Intro */}
+      <section className="py-12">
+        <div className="mx-auto max-w-5xl space-y-10 px-6">
+          <div>
+            <h2 className="font-display text-2xl font-bold md:text-3xl">What is the Canada National Occupation Classification (NOC)?</h2>
+            <p className="mt-3 text-foreground/80">
+              The National Occupational Classification (NOC) is Canada's standardized framework organizing the labour market into roughly 500 occupations grouped by skill type and required training. IRCC uses NOC codes to evaluate every Canada PR, work permit, and post-graduation application — your code defines whether you qualify, which program fits, and how many CRS points you earn.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="font-display text-xl font-semibold">How to find your NOC code</h3>
+            <ol className="mt-3 list-decimal space-y-2 pl-5 text-foreground/80">
+              <li>Type your real job title, keyword, or 5-digit code into the search box above.</li>
+              <li>Compare your day-to-day duties against the lead statement and main duties of each result.</li>
+              <li>Note the 5-digit NOC code and TEER category — that's what you submit to IRCC.</li>
+              <li>Confirm your work-experience letters describe the same duties listed in the NOC.</li>
+            </ol>
+          </div>
+
+          <div>
+            <h3 className="font-display text-xl font-semibold">What is TEER?</h3>
+            <p className="mt-3 text-foreground/80">
+              TEER (Training, Education, Experience, Responsibilities) replaced the older Skill Level system in November 2022. Each NOC code belongs to one of six TEER categories:
+            </p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {[0, 1, 2, 3, 4, 5].map((t) => (
+                <div key={t} className={`rounded-lg border border-black/5 p-4 ${teerBadge(t)}`}>
+                  <div className="text-sm font-semibold">TEER {t}</div>
+                  <div className="text-xs opacity-80">{TEER_SHORT[t]}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 className="font-display text-xl font-semibold">Why choosing the correct NOC code matters</h3>
+            <p className="mt-3 text-foreground/80">
+              The right code unlocks the right program: Express Entry (TEER 0–3), Provincial Nominee Programs, LMIA wage tiers, work permit categories, and post-graduation pathways. A wrong NOC can mean a refusal — or worse, a misrepresentation finding.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -523,31 +594,82 @@ function NocFinderPage() {
       </section>
 
       {/* DRAWER */}
-      {selected && <NocDrawer n={selected} onClose={() => setSelected(null)} waLink={waLink} />}
+      {selected && (
+        <NocDrawer
+          n={selected}
+          onClose={() => setSelected(null)}
+          onSelect={(n) => setSelected(n)}
+          waLink={waLink}
+        />
+      )}
     </PageShell>
 
   );
 }
 
-function NocDrawer({ n, onClose, waLink }: { n: Noc; onClose: () => void; waLink: string }) {
+function NocDrawer({
+  n,
+  onClose,
+  onSelect,
+  waLink,
+}: {
+  n: Noc;
+  onClose: () => void;
+  onSelect: (noc: Noc) => void;
+  waLink: string;
+}) {
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  const copyCode = async () => {
+    try {
+      await navigator.clipboard.writeText(`NOC ${n.code} — ${n.title} (TEER ${n.teer})`);
+      setCopied(true);
+      toast.success(`Copied NOC ${n.code}`);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast.error("Could not copy NOC code.");
+    }
+  };
+
   const related = useMemo(
     () => NOC.filter((x) => x.code !== n.code && x.code.slice(0, 3) === n.code.slice(0, 3)).slice(0, 6),
     [n.code],
   );
   return (
-    <div className="fixed inset-0 z-50 flex">
+    <div className="fixed inset-0 z-50 flex" role="dialog" aria-modal="true" aria-label={`NOC ${n.code} details`}>
       <div className="flex-1 bg-black/50" onClick={onClose} aria-hidden />
       <aside className="flex w-full max-w-xl flex-col bg-white shadow-2xl">
         <div className="flex items-start justify-between gap-3 border-b border-black/10 p-5">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="rounded-full bg-cream/60 px-2 py-0.5 font-mono text-xs font-semibold">NOC {n.code}</span>
-              <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${teerBadge(n.teer)}`}>TEER {n.teer}</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-cream/60 px-2.5 py-0.5 font-mono text-xs font-semibold">NOC {n.code}</span>
+              <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${teerBadge(n.teer)}`}>TEER {n.teer}</span>
+              {n.teer <= 3 && (
+                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+                  Express Entry Eligible
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={copyCode}
+                className="inline-flex items-center gap-1 rounded-full border border-black/10 px-2.5 py-0.5 text-xs font-medium text-navy-deep hover:border-gold"
+              >
+                {copied ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
+                {copied ? "Copied" : "Copy"}
+              </button>
             </div>
             <h3 className="mt-2 font-display text-lg font-bold">{n.title}</h3>
             <p className="text-xs text-muted-foreground">{n.broadName}</p>
           </div>
-          <button onClick={onClose} aria-label="Close" className="rounded-full p-2 hover:bg-black/5">
+          <button type="button" onClick={onClose} aria-label="Close" className="rounded-full p-2 hover:bg-black/5">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -587,10 +709,18 @@ function NocDrawer({ n, onClose, waLink }: { n: Noc; onClose: () => void; waLink
               <h4 className="text-sm font-semibold text-muted-foreground">Related occupations</h4>
               <div className="mt-2 space-y-2">
                 {related.map((r) => (
-                  <div key={r.code} className="rounded-lg border border-black/10 p-3 text-sm">
-                    <span className="mr-2 font-mono font-semibold">NOC {r.code}</span>
-                    <span>{r.title}</span>
-                  </div>
+                  <button
+                    key={r.code}
+                    type="button"
+                    onClick={() => onSelect(r)}
+                    className="flex w-full items-center justify-between gap-2 rounded-lg border border-black/10 p-3 text-left text-sm transition hover:border-gold hover:bg-cream/40"
+                  >
+                    <span>
+                      <span className="mr-2 font-mono font-semibold">NOC {r.code}</span>
+                      <span>{r.title}</span>
+                    </span>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+                  </button>
                 ))}
               </div>
             </div>

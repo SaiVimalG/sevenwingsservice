@@ -44,12 +44,9 @@ export const Route = createFileRoute("/leads")({
         name: "twitter:title",
         content: "Get a Free Immigration Consultation | 7 Wings Immigration",
       },
-      {
-        name: "twitter:description",
-        content: "Submit your enquiry and a senior counsellor will reply within 4 working hours.",
-      },
+      { name: "twitter:description", content: "Submit your enquiry and a senior counsellor will reply within 4 working hours." },
+      { name: "robots", content: "noindex, nofollow" },
     ],
-    links: [{ rel: "canonical", href: "https://www.7wingsimmigration.com/leads" }],
   }),
   component: LeadsPage,
 });

@@ -1,6 +1,6 @@
 import { describe, test } from "node:test";
 import { strict as assert } from "node:assert";
-import { canonicalHostRedirect } from "./canonical-host";
+import { canonicalHostRedirect, legacySeoRedirect } from "./canonical-host";
 
 describe("canonical host", () => {
   test("test Lovable address permanently moves to www custom domain, keeping the path", () => {
@@ -19,5 +19,13 @@ describe("canonical host", () => {
     for (const origin of ["https://www.7wingsimmigration.com", "https://admin.7wingsimmigration.com", "https://id-preview--194042d7-d400-4563-a5dc-ee36f53cbdd1.lovable.app", "http://localhost:8080"]) {
       assert.equal(canonicalHostRedirect(new Request(`${origin}/`)), null);
     }
+  });
+  test("legacy 404s and literal SearchAction placeholders permanently redirect", () => {
+    assert.equal(legacySeoRedirect(new Request("https://www.7wingsimmigration.com/visa"))?.headers.get("Location"), "https://www.7wingsimmigration.com/services");
+    assert.equal(legacySeoRedirect(new Request("https://www.7wingsimmigration.com/blogs"))?.headers.get("Location"), "https://www.7wingsimmigration.com/blog");
+    assert.equal(legacySeoRedirect(new Request("https://www.7wingsimmigration.com/-Home"))?.headers.get("Location"), "https://www.7wingsimmigration.com/");
+    assert.equal(legacySeoRedirect(new Request("https://www.7wingsimmigration.com/services/$slug"))?.headers.get("Location"), "https://www.7wingsimmigration.com/services");
+    assert.equal(legacySeoRedirect(new Request("https://www.7wingsimmigration.com/programs/$slug"))?.headers.get("Location"), "https://www.7wingsimmigration.com/services");
+    assert.equal(legacySeoRedirect(new Request("https://www.7wingsimmigration.com/?q={search_term_string}"))?.headers.get("Location"), "https://www.7wingsimmigration.com/");
   });
 });

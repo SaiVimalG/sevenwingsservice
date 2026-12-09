@@ -2,19 +2,22 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/layout/PageShell";
 import { Reveal } from "@/components/motion/Reveal";
 import { ConsultationForm } from "@/components/forms/Forms";
+import { breadcrumbJsonLd, socialImageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/book-consultation")({
   head: () => ({
     meta: [
-      { title: "Book a Free Immigration Consultation in Hyderabad | 7 Wings" },
-      { name: "description", content: "Book a free 30-minute immigration consultation with Hyderabad's top-rated visa consultants. Profile scoring for Germany, Australia, Canada PR, UK & JSS — no obligation." },
-      { property: "og:title", content: "Book a Free Immigration Consultation | 7 Wings Hyderabad" },
-      { property: "og:description", content: "Pick a slot. Score your profile. Plan your move — with Hyderabad's senior immigration consultants." },
+      { title: "Free Immigration Consultation in Hyderabad | 7 Wings" },
+      { name: "description", content: "Book a free 30-minute consultation in Hyderabad. Get profile scoring for Germany, Australia, Canada, UK and JSS pathways from senior consultants." },
+      { property: "og:title", content: "Free Immigration Consultation | 7 Wings Hyderabad" },
+      { property: "og:description", content: "Book a free 30-minute consultation for Germany, Australia, Canada, UK and JSS pathways." },
       { property: "og:url", content: "https://www.7wingsimmigration.com/book-consultation" },
-      { name: "twitter:title", content: "Book Free Immigration Consultation | 7 Wings Hyderabad" },
-      { name: "twitter:description", content: "Free 30-minute consultation with a senior immigration counsellor in Hyderabad." },
+      ...socialImageMeta(),
+      { name: "twitter:title", content: "Free Immigration Consultation | 7 Wings" },
+      { name: "twitter:description", content: "Book a free 30-minute immigration consultation with senior counsellors in Hyderabad." },
     ],
     links: [{ rel: "canonical", href: "https://www.7wingsimmigration.com/book-consultation" }],
+    scripts: [breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Book Consultation", path: "/book-consultation" }])],
   }),
   component: Book,
 });

@@ -20,7 +20,44 @@ export function canonicalHostRedirect(request: Request): Response | null {
     headers: {
       Location: url.toString(),
       "Cache-Control": "public, max-age=3600",
-      "X-Robots-Tag": "noindex",
     },
   });
+}
+
+const LEGACY_REDIRECTS: Record<string, string> = {
+  "/visa": "/services",
+  "/blogs": "/blog",
+  "/-home": "/",
+  "/home": "/",
+  "/services/$slug": "/services",
+  "/programs/$slug": "/services",
+};
+
+/** Permanently redirect legacy, typo, and literal template-placeholder URLs found in Search Console. */
+export function legacySeoRedirect(request: Request): Response | null {
+  const url = new URL(request.url);
+  const pathLower = url.pathname.toLowerCase();
+  const targetPath = LEGACY_REDIRECTS[pathLower];
+  if (targetPath) {
+    url.pathname = targetPath;
+    url.search = "";
+    return new Response(null, {
+      status: 301,
+      headers: {
+        Location: url.toString(),
+        "Cache-Control": "public, max-age=3600",
+      },
+    });
+  }
+  if (url.searchParams.get("q") === "{search_term_string}") {
+    url.searchParams.delete("q");
+    return new Response(null, {
+      status: 301,
+      headers: {
+        Location: url.toString(),
+        "Cache-Control": "public, max-age=3600",
+      },
+    });
+  }
+  return null;
 }

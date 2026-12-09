@@ -11,7 +11,8 @@ import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { SITE } from "@/lib/site";
+import { SITE, BRANCHES } from "@/lib/site";
+import { SITE_ORIGIN, LOGO_512_URL } from "@/lib/seo";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 
 function NotFoundComponent() {
@@ -61,9 +62,9 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
   );
 }
 
-const SITE_URL = "https://www.7wingsimmigration.com";
-const LOGO_URL_512 = `${SITE_URL}/__l5e/assets-v1/18f658ae-cbc6-4251-87ed-48ea0493af2f/7wings-favicon-512.png`;
-const LOGO_URL_192 = LOGO_URL_512;
+const SITE_URL = SITE_ORIGIN;
+const LOGO_URL_512 = LOGO_512_URL;
+const LOGO_URL_192 = LOGO_512_URL;
 
 const orgJsonLd = {
   "@context": "https://schema.org",
@@ -93,8 +94,16 @@ const orgJsonLd = {
     addressCountry: "IN",
   },
   geo: { "@type": "GeoCoordinates", latitude: 17.4340529, longitude: 78.405003 },
+  hasMap: BRANCHES[0].mapsLink,
   telephone: SITE.phone,
   email: SITE.email,
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: SITE.phone,
+    email: SITE.email,
+    contactType: "customer support",
+    areaServed: "IN",
+  },
   areaServed: ["Hyderabad", "Telangana", "India"],
   knowsAbout: [
     "Germany Opportunity Card",
@@ -148,13 +157,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: SITE.name },
       { name: "geo.region", content: "IN-TG" },
       { name: "geo.placename", content: "Hyderabad" },
-      { name: "geo.position", content: "17.4435;78.3772" },
-      { name: "ICBM", content: "17.4435, 78.3772" },
+      { name: "geo.position", content: "17.4340529;78.405003" },
+      { name: "ICBM", content: "17.4340529, 78.405003" },
       { property: "og:site_name", content: SITE.name },
       { property: "og:locale", content: "en_IN" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@7wingsimmig" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -197,6 +205,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         "@id": `${SITE_URL}/#essen-office`, name: `${SITE.name} — Essen Branch`,
         parentOrganization: { "@id": `${SITE_URL}/#organization` },
         url: `${SITE_URL}/contact`, image: LOGO_URL_512,
+        telephone: SITE.phone,
+        email: SITE.email,
+        hasMap: BRANCHES[1].mapsLink,
         address: { "@type": "PostalAddress", streetAddress: "Krablerstraße 127", postalCode: "45326", addressLocality: "Essen", addressCountry: "DE" },
         sameAs: Object.values(SITE.social),
       }) },

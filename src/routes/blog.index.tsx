@@ -5,6 +5,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import type { BlogPost } from "@/lib/site";
 import { listDbPosts } from "@/lib/blog.functions";
 import { mergePosts } from "@/lib/blog-merge";
+import { breadcrumbJsonLd, socialImageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/blog/")({
   loader: async () => {
@@ -22,10 +23,12 @@ export const Route = createFileRoute("/blog/")({
       { property: "og:title", content: "Immigration Blog & Visa Insights | 7 Wings Immigration Hyderabad" },
       { property: "og:description", content: "Visa tips, PR updates and migration guides written by senior 7 Wings consultants in Hyderabad." },
       { property: "og:url", content: "https://www.7wingsimmigration.com/blog" },
+      ...socialImageMeta(),
       { name: "twitter:title", content: "Immigration Blog | 7 Wings Hyderabad" },
       { name: "twitter:description", content: "Visa news, PR updates and migration guides from Hyderabad's senior consultants." },
     ],
     links: [{ rel: "canonical", href: "https://www.7wingsimmigration.com/blog" }],
+    scripts: [breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }])],
   }),
   component: BlogIndex,
 });
@@ -92,11 +95,11 @@ function BlogIndex() {
                       <span className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5 text-gold" /> {post.date}</span>
                       <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5 text-gold" /> {post.readTime}</span>
                     </div>
-                    <h3 className="mt-3 font-display text-lg font-bold leading-snug text-navy-deep transition-colors group-hover:text-gold-deep md:text-xl">
+                    <h2 className="mt-3 font-display text-lg font-bold leading-snug text-navy-deep transition-colors group-hover:text-gold-deep md:text-xl">
                       <Link to="/blog/$country/$slug" params={{ country: slugify(post.category), slug: post.slug }} className="line-clamp-2">
                         {post.title}
                       </Link>
-                    </h3>
+                    </h2>
                     <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{post.excerpt}</p>
                     <div className="mt-5 flex items-center justify-between border-t border-black/5 pt-4">
                       <div className="flex items-center gap-2 text-xs font-semibold text-navy-deep">

@@ -17,9 +17,16 @@
 ## Services
 
 - [Germany Opportunity Card](/services/germany-opportunity-card): Chancenkarte points system, ZAB recognition and application.
+- [Germany Opportunity Card — Hyderabad Desk](/germany-opportunity-card-hyderabad): Local consultation in HITEC City, Madhapur backed by our Essen, Germany branch.
 - [Australia PR](/services/australia-pr): Subclass 189/190/491 skilled migration.
 - [Canada PR](/services/canada-pr): Express Entry, PNP and family sponsorship.
 - [JSS Program](/services/jss-program): Global job-search support and placement.
+
+## Tools & Guides
+
+- [Immigration Blog](/blog): Visa policy updates, Germany Chancenkarte, Canada Express Entry and Australia PR guides.
+- [Canada NOC 2021 Finder](/canada/noc-finder): Search 500+ Canada NOC codes and TEER categories.
+- [Germany Shortage Occupation List](/germany/shortage-occupations): Search official German Mangelberufe (ISCO-08) codes.
 
 ## Eligibility Calculators
 

@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -26,6 +26,7 @@ import { dbToBlogPost } from "@/lib/blog-merge";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { blogRelatedByCountry } from "@/lib/related-links";
 import type { ServiceSlug } from "@/lib/site";
+import { LOGO_512_URL, SITE_ORIGIN, breadcrumbJsonLd, faqJsonLd, toAbsoluteUrl, toIsoDate } from "@/lib/seo";
 
 function slugify(s: string) {
   return s.toLowerCase().replace(/[^\w]+/g, "-").replace(/^-|-$/g, "");
@@ -33,58 +34,88 @@ function slugify(s: string) {
 
 export const Route = createFileRoute("/blog/$country/$slug")({
   loader: async ({ params }) => {
+    let post: BlogPost | undefined;
     try {
       const db = await getDbPost({ data: { slug: params.slug } });
-      if (db) return { post: dbToBlogPost(db) };
+      if (db) post = dbToBlogPost(db);
     } catch {
       // fall through to static
     }
-    const post = BLOG_MAP[params.slug];
+    if (!post) post = BLOG_MAP[params.slug];
     if (!post) throw notFound();
+    const canonicalCountry = slugify(post.category);
+    if (canonicalCountry && params.country !== canonicalCountry) {
+      throw redirect({
+        to: "/blog/$country/$slug",
+        params: { country: canonicalCountry, slug: post.slug },
+        statusCode: 301,
+      });
+    }
     return { post };
   },
-  head: ({ loaderData, params }) => {
+  head: ({ loaderData }) => {
     const post = loaderData?.post;
     if (!post) {
-      return { meta: [{ title: "Article not found | 7 Wings Immigration" }] };
+      return {
+        meta: [
+          { title: "Article not found | 7 Wings Immigration" },
+          { name: "robots", content: "noindex" },
+        ],
+      };
     }
-    const url = `https://www.7wingsimmigration.com/blog/${params.country}/${params.slug}`;
+    const canonicalCountry = slugify(post.category);
+    const path = `/blog/${canonicalCountry}/${post.slug}`;
+    const url = `${SITE_ORIGIN}${path}`;
     const title = `${post.title} | 7 Wings Immigration Blog`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: post.excerpt },
-        { property: "og:title", content: post.title },
-        { property: "og:description", content: post.excerpt },
-        { property: "og:image", content: post.image },
-        { property: "og:type", content: "article" },
-        { property: "og:url", content: url },
-        { property: "article:published_time", content: post.date },
-        { property: "article:author", content: post.author },
-        { property: "article:section", content: post.category },
-        { name: "twitter:title", content: post.title },
-        { name: "twitter:description", content: post.excerpt },
-        { name: "twitter:image", content: post.image },
-      ],
-      links: [{ rel: "canonical", href: url }],
-      scripts: [{
+    const description = post.excerpt.length > 160 ? `${post.excerpt.slice(0, 157).trimEnd()}...` : post.excerpt;
+    const absImage = toAbsoluteUrl(post.image);
+    const isoDate = toIsoDate(post.date) ?? post.date;
+    const scripts = [
+      breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Blog", path: "/blog" },
+        { name: post.category, path },
+      ]),
+      {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Article",
           headline: post.title,
-          description: post.excerpt,
-          image: [post.image],
-          datePublished: post.date,
+          description,
+          image: [absImage],
+          datePublished: isoDate,
+          dateModified: isoDate,
           author: { "@type": "Person", name: post.author },
           publisher: {
             "@type": "Organization",
             name: "7 Wings Immigration",
-            logo: { "@type": "ImageObject", url: "https://www.7wingsimmigration.com/favicon.ico" },
+            url: SITE_ORIGIN,
+            logo: { "@type": "ImageObject", url: LOGO_512_URL, width: 512, height: 512 },
           },
           mainEntityOfPage: url,
         }),
-      }],
+      },
+      ...(post.faqs && post.faqs.length > 0 ? [faqJsonLd(post.faqs)] : []),
+    ];
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: post.title },
+        { property: "og:description", content: description },
+        { property: "og:image", content: absImage },
+        { property: "og:type", content: "article" },
+        { property: "og:url", content: url },
+        { property: "article:published_time", content: isoDate },
+        { property: "article:author", content: post.author },
+        { property: "article:section", content: post.category },
+        { name: "twitter:title", content: post.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: absImage },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts,
     };
   },
   errorComponent: ({ error }) => (

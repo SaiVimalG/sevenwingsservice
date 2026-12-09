@@ -6,7 +6,7 @@ export const germanyOpportunityCard: CalculatorConfig = {
   countryFlag: "🇩🇪",
   badge: "🇩🇪 Free Germany Immigration Assessment",
   seoTitle:
-    "Germany Opportunity Card Calculator 2026 | Chancenkarte Eligibility Check | 7 Wings Immigration",
+    "Germany Opportunity Card Calculator 2026 | 7 Wings",
   metaDescription:
     "Check your Germany Opportunity Card eligibility instantly using the free Chancenkarte Calculator by 7 Wings Immigration. Calculate your points based on age, education, work experience, language skills, Germany connection and more.",
   h1: "Germany Opportunity Card (Chancenkarte) Eligibility Calculator",
@@ -189,7 +189,7 @@ export const germanyOpportunityCard: CalculatorConfig = {
         "Unrecognised qualification — no ANABIN match and no ZAB Zeugnisbewertung.",
         "Insufficient total points (less than 6).",
         "Missing or unattested educational documents and translations.",
-        "Inadequate proof of financial means (€1,027/month for 12 months).",
+        "Inadequate proof of financial means (€1,091 net/month in 2026 for 12 months).",
         "No recognised German or English language certificate.",
         "Health insurance not meeting German requirements.",
       ],
@@ -206,7 +206,7 @@ export const germanyOpportunityCard: CalculatorConfig = {
     { q: "Can I work while searching for jobs?", a: "Yes — you can take part-time work (up to 20 hours per week) and 2-week trial employment in your field while on the Opportunity Card." },
     { q: "How long is the Opportunity Card valid?", a: "Initially up to 12 months, extendable for up to 2 additional years if you have a contractually-agreed offer for qualified employment." },
     { q: "Can it lead to permanent residency?", a: "Yes — once you transition to a Blue Card or skilled worker permit, you can apply for permanent residence (Niederlassungserlaubnis) after 21–33 months, and citizenship after 5–8 years." },
-    { q: "Do I need proof of funds?", a: "Yes — approximately €1,027 per month for the entire stay, typically via a blocked account (Sperrkonto) or an obligation declaration from a German sponsor." },
+    { q: "Do I need proof of funds?", a: "Yes — €1,091 net per month in 2026 for the planned stay, typically via a blocked account (Sperrkonto) or a formal obligation declaration (Verpflichtungserklärung) from a sponsor in Germany." },
     { q: "Is health insurance mandatory?", a: "Yes — German-recognised health insurance covering the entire stay is required for the visa." },
     { q: "Can I switch to a Blue Card?", a: "Yes — once you secure a qualifying job offer with the required salary, you can switch directly from the Chancenkarte to an EU Blue Card or skilled worker residence permit." },
     { q: "What documents do I need?", a: "Passport, recognised qualification certificates, ANABIN/ZAB statement, language certificates, CV, proof of funds, health insurance, and a points self-assessment." },
@@ -218,9 +218,10 @@ export const germanyOpportunityCard: CalculatorConfig = {
     { q: "Is this calculator official?", a: "No — it is an indicative tool based on the German Skilled Immigration Act and BAMF criteria. Final eligibility is determined by the German embassy and BAMF. Book a free consultation with 7 Wings Immigration for a full assessment." },
   ],
   relatedCalculators: [
+    { label: "Germany Opportunity Card Guide & Visa Service", href: "/services/germany-opportunity-card" },
     { label: "Germany Opportunity Card Consultants in Hyderabad", href: "/germany-opportunity-card-hyderabad" },
+    { label: "Germany Shortage Occupation List (ISCO-08)", href: "/germany/shortage-occupations" },
     { label: "Canada CRS Calculator", href: "/eligibility/canada/crs-calculator" },
-    { label: "Canada FSWP Calculator", href: "/eligibility/canada/federal-skilled-worker-program" },
     { label: "Australia 189 PR Calculator", href: "/eligibility/australia/189-points-calculator" },
     { label: "UK Skilled Worker Visa Calculator", href: "/eligibility/uk/skilled-worker-visa-calculator" },
   ],

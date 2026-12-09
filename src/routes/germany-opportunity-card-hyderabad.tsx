@@ -6,12 +6,14 @@ import { BlogContactForm } from "@/components/forms/Forms";
 import { RelatedLinks, InternalLink } from "@/components/RelatedLinks";
 import { SITE, BRANCHES } from "@/lib/site";
 import { GermanyOpportunityGuide, GermanyArticleLinks } from "@/components/GermanyOpportunityGuide";
+import germanySharingPhoto from "@/assets/germany-opportunity-card.jpg.asset.json";
+import { LOGO_512_URL, socialImageMeta } from "@/lib/seo";
 
 const URL = "https://www.7wingsimmigration.com/germany-opportunity-card-hyderabad";
 const TITLE =
-  "Germany Opportunity Card Consultants Hyderabad | 7 Wings";
+  "Best Germany Opportunity Card Consultancy in Hyderabad | 7 Wings";
 const DESC =
-  "Get Germany Opportunity Card guidance in HITEC City, Hyderabad: eligibility review, qualification checks and visa documents, backed by our Essen branch.";
+  "Best immigration consultancy in Hyderabad for Germany Opportunity Card (Chancenkarte). Free points check, ANABIN/ZAB recognition & filing from HITEC City + Essen.";
 
 const FAQS = [
   {
@@ -63,6 +65,7 @@ export const Route = createFileRoute("/germany-opportunity-card-hyderabad")({
       { property: "og:url", content: URL },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: SITE.name },
+      ...socialImageMeta(germanySharingPhoto.url),
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESC },
@@ -74,11 +77,14 @@ export const Route = createFileRoute("/germany-opportunity-card-hyderabad")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "ProfessionalService",
-          name: "7 Wings Immigration — Germany Opportunity Card Consultants, Hyderabad",
+          name: "7 Wings Immigration — Best Germany Opportunity Card Consultants, Hyderabad",
+          parentOrganization: { "@id": "https://www.7wingsimmigration.com/#organization" },
           url: URL,
           telephone: SITE.phone,
           email: SITE.email,
-          image: "https://www.7wingsimmigration.com/favicon.ico",
+          priceRange: "₹₹",
+          image: LOGO_512_URL,
+          sameAs: Object.values(SITE.social),
           address: {
             "@type": "PostalAddress",
             streetAddress: "308, 3rd Floor, Jain Sadguru Capital Park, Silicon Valley, Madhapur, HITEC City",
@@ -134,8 +140,8 @@ function Page() {
     <PageShell>
       <PageHero
         eyebrow="Hyderabad · Germany Desk"
-        title="Germany Opportunity Card (Chancenkarte) Consultants in Hyderabad"
-        subtitle="Free points assessment, ANABIN/ZAB recognition and end-to-end Chancenkarte filing — from our HITEC City office, backed by our own branch in Essen, Germany."
+        title="Best Immigration Consultancy in Hyderabad for Germany Opportunity Card"
+        subtitle="Free Chancenkarte points assessment, ANABIN/ZAB recognition, blocked account setup & filing from our HITEC City, Madhapur office—backed by our own branch in Essen, Germany."
       />
 
       <section className="py-12 md:py-16">
@@ -163,6 +169,26 @@ function Page() {
             </Reveal>
 
             <div className="mt-10"><GermanyOpportunityGuide local /></div>
+
+            <Reveal>
+              <h2 className="mt-10 font-display text-xl font-bold text-navy-deep md:text-2xl">
+                Why 7 Wings Is Hyderabad's Dedicated Chancenkarte Consultancy
+              </h2>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                <div className="rounded-2xl border border-black/5 bg-cream/50 p-5">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-gold-deep">India Desk · HITEC City, Madhapur</p>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Walk-in or video consultations for Hyderabad &amp; Telangana applicants covering ANABIN/ZAB verification, German/English certificate planning, blocked account (€1,091/month in 2026), and German mission / VFS file checks.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-black/5 bg-cream/50 p-5">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-gold-deep">Germany Branch · Essen, NRW</p>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Unlike agencies that stop at visa stamping, our own branch in Essen (Krablerstraße 127) supports post-landing Anmeldung, job-search positioning, and transitioning from the Opportunity Card to an EU Blue Card or work permit.
+                  </p>
+                </div>
+              </div>
+            </Reveal>
 
             <Reveal>
               <h2 className="mt-10 font-display text-xl font-bold text-navy-deep md:text-2xl">

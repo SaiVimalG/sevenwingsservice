@@ -12,6 +12,9 @@ import {
   Calculator,
   TrendingUp,
   Award,
+  RotateCcw,
+  Copy,
+  Check,
 } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { Button } from "@/components/ui/button";
@@ -31,6 +34,13 @@ import { CALCULATOR_RELATED } from "@/lib/related-links";
 
 export function CalculatorPage({ config }: { config: CalculatorConfig }) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [copied, setCopied] = useState(false);
+
+  const answeredCount = useMemo(
+    () => config.fields.filter((f) => Boolean(answers[f.key])).length,
+    [answers, config.fields],
+  );
+  const completionPct = Math.round((answeredCount / Math.max(1, config.fields.length)) * 100);
 
   const score = useMemo(() => {
     let total = config.basePoints ?? 0;
@@ -51,15 +61,38 @@ export function CalculatorPage({ config }: { config: CalculatorConfig }) {
 
   const status = (() => {
     if (score.total >= config.highlyCompetitiveThreshold)
-      return { label: "Highly Competitive", color: "text-emerald-300", ring: "ring-emerald-400/40", bar: "bg-emerald-400" };
+      return { label: "Highly Competitive", color: "text-emerald-300", badgeBg: "bg-emerald-400/15 text-emerald-200", ring: "ring-emerald-400/40", bar: "bg-emerald-400" };
     if (score.total >= config.competitiveThreshold)
-      return { label: "Competitive", color: "text-emerald-200", ring: "ring-emerald-300/30", bar: "bg-emerald-300" };
+      return { label: "Competitive", color: "text-emerald-200", badgeBg: "bg-emerald-300/15 text-emerald-100", ring: "ring-emerald-300/30", bar: "bg-emerald-300" };
     if (score.total >= config.passingThreshold)
-      return { label: "Eligible", color: "text-gold-soft", ring: "ring-gold/40", bar: "bg-gold" };
-    return { label: "Needs Improvement", color: "text-orange-300", ring: "ring-orange-400/30", bar: "bg-orange-400" };
+      return { label: "Eligible", color: "text-gold-soft", badgeBg: "bg-gold/20 text-gold-soft", ring: "ring-gold/40", bar: "bg-gold" };
+    return { label: "Needs Improvement", color: "text-orange-300", badgeBg: "bg-orange-400/15 text-orange-200", ring: "ring-orange-400/30", bar: "bg-orange-400" };
   })();
 
   const pct = Math.min(100, Math.round((score.total / config.maxPoints) * 100));
+  const unit = config.scoreUnit ?? "pts";
+
+  const copySummary = async () => {
+    const lines = [
+      `${config.h1}`,
+      `Score: ${score.total} / ${config.maxPoints} ${unit} (${status.label})`,
+      ...Object.entries(score.breakdown)
+        .filter(([, v]) => v > 0)
+        .map(([k, v]) => `- ${k}: +${v}`),
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join("\n"));
+      setCopied(true);
+      toast.success("Score summary copied to clipboard.");
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast.error("Could not copy score summary.");
+    }
+  };
+
+  const waHref = `https://wa.me/${SITE.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
+    `Hi 7 Wings, I scored ${score.total}/${config.maxPoints} ${unit} (${status.label}) on the ${config.h1} and would like an expert review.`,
+  )}`;
 
   return (
     <PageShell>
@@ -90,10 +123,46 @@ export function CalculatorPage({ config }: { config: CalculatorConfig }) {
         </div>
       </section>
 
+      {/* Sticky mobile live-score bar */}
+      <div className="sticky top-[84px] z-30 border-b border-navy-deep/10 bg-navy-deep/95 px-4 py-2.5 text-white backdrop-blur lg:hidden">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3">
+          <div className="flex items-baseline gap-2">
+            <span className="font-display text-2xl font-bold tabular-nums text-gold">{score.total}</span>
+            <span className="text-xs text-white/80">/ {config.maxPoints} {unit}</span>
+            <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${status.badgeBg}`}>{status.label}</span>
+          </div>
+          <a href="#score-card" className="rounded-full bg-gold px-3 py-1 text-xs font-semibold text-navy-deep">
+            View Result
+          </a>
+        </div>
+      </div>
+
       {/* Calculator + sticky sidebar */}
-      <section className="relative bg-background py-12 md:py-10">
+      <section className="relative bg-background py-10 md:py-10">
         <div className="mx-auto grid max-w-[1200px] gap-8 px-6 lg:grid-cols-[1fr_360px]">
           <div className="space-y-5">
+            {/* Progress & reset bar */}
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-card px-5 py-3.5 shadow-sm">
+              <div className="min-w-[180px] flex-1">
+                <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
+                  <span>Assessment progress</span>
+                  <span className="font-semibold text-foreground">{answeredCount} / {config.fields.length} answered</span>
+                </div>
+                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted">
+                  <div className="h-full rounded-full bg-gold transition-all duration-300" style={{ width: `${completionPct}%` }} />
+                </div>
+              </div>
+              {answeredCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setAnswers({})}
+                  className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold text-muted-foreground transition hover:border-navy-deep/30 hover:text-foreground"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" /> Reset
+                </button>
+              )}
+            </div>
+
             {config.basePointsLabel && (
               <div className="rounded-2xl border border-gold/30 bg-gold/5 p-4 text-sm">
                 <p className="font-semibold text-foreground">
@@ -105,13 +174,9 @@ export function CalculatorPage({ config }: { config: CalculatorConfig }) {
               </div>
             )}
 
-            {config.fields.map((f, i) => (
-              <motion.div
+            {config.fields.map((f) => (
+              <div
                 key={f.key}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.35, delay: Math.min(i * 0.02, 0.2) }}
                 className="rounded-2xl border bg-card p-5 shadow-sm transition-shadow hover:shadow-md"
               >
                 <div className="mb-3 flex items-start justify-between gap-4">
@@ -119,9 +184,9 @@ export function CalculatorPage({ config }: { config: CalculatorConfig }) {
                     <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                       {f.category}
                     </p>
-                    <h3 className="mt-1 text-base font-semibold text-foreground md:text-lg">
+                    <h2 className="mt-1 text-base font-semibold text-foreground md:text-lg">
                       {f.label}
-                    </h3>
+                    </h2>
                     {f.sublabel && (
                       <p className="mt-0.5 text-xs text-muted-foreground md:text-sm">{f.sublabel}</p>
                     )}
@@ -137,19 +202,57 @@ export function CalculatorPage({ config }: { config: CalculatorConfig }) {
                     }
                   />
                 </div>
-                <select
-                  className="w-full rounded-lg border bg-background px-3 py-2.5 text-sm outline-none ring-offset-2 transition focus:ring-2 focus:ring-gold/60"
-                  value={answers[f.key] ?? ""}
-                  onChange={(e) => setAnswers({ ...answers, [f.key]: e.target.value })}
-                >
-                  <option value="">— Select —</option>
-                  {f.options.map((o) => (
-                    <option key={o.value} value={o.value}>
-                      {o.label} {o.points > 0 ? `(+${o.points})` : o.points < 0 ? `(${o.points})` : ""}
-                    </option>
-                  ))}
-                </select>
-              </motion.div>
+                {f.options.length <= 5 ? (
+                  <div
+                    role="radiogroup"
+                    aria-label={f.label}
+                    className="grid gap-2 sm:grid-cols-2"
+                  >
+                    {f.options.map((o) => {
+                      const active = (answers[f.key] ?? "") === o.value;
+                      return (
+                        <button
+                          key={o.value}
+                          type="button"
+                          role="radio"
+                          aria-checked={active}
+                          onClick={() => setAnswers({ ...answers, [f.key]: active ? "" : o.value })}
+                          className={`flex items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left text-sm transition ${
+                            active
+                              ? "border-gold bg-gold/10 font-semibold text-navy-deep ring-1 ring-gold/60"
+                              : "border-border bg-background text-foreground hover:border-navy-deep/30 hover:bg-muted/40"
+                          }`}
+                        >
+                          <span className="leading-snug">{o.label}</span>
+                          {o.points !== 0 && (
+                            <span
+                              className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${
+                                active ? "bg-gold text-navy-deep" : "bg-muted text-muted-foreground"
+                              }`}
+                            >
+                              {o.points > 0 ? `+${o.points}` : o.points}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <select
+                    aria-label={f.label}
+                    className="w-full rounded-lg border bg-background px-3 py-2.5 text-sm outline-none ring-offset-2 transition focus:ring-2 focus:ring-gold/60"
+                    value={answers[f.key] ?? ""}
+                    onChange={(e) => setAnswers({ ...answers, [f.key]: e.target.value })}
+                  >
+                    <option value="">— Select —</option>
+                    {f.options.map((o) => (
+                      <option key={o.value} value={o.value}>
+                        {o.label} {o.points > 0 ? `(+${o.points})` : o.points < 0 ? `(${o.points})` : ""}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </div>
             ))}
 
             {/* Recommendations */}
@@ -157,7 +260,7 @@ export function CalculatorPage({ config }: { config: CalculatorConfig }) {
               <div className="rounded-2xl border border-gold/30 bg-gold/5 p-5">
                 <div className="mb-3 flex items-center gap-2">
                   <TrendingUp className="h-4 w-4 text-gold-deep" />
-                  <h3 className="font-semibold text-foreground">How to improve your score</h3>
+                  <h2 className="text-base font-semibold text-foreground">How to improve your score</h2>
                 </div>
                 <ul className="grid gap-2 text-sm text-muted-foreground md:grid-cols-2">
                   {config.recommendations.tips.map((t) => (
@@ -172,7 +275,7 @@ export function CalculatorPage({ config }: { config: CalculatorConfig }) {
           </div>
 
           {/* Sticky Sidebar */}
-          <aside className="lg:sticky lg:top-28 lg:self-start">
+          <aside id="score-card" className="scroll-mt-28 lg:sticky lg:top-28 lg:self-start">
             <div className={`overflow-hidden rounded-3xl border bg-gradient-to-br from-navy-deep via-navy to-navy-deep p-6 text-white shadow-elegant ring-1 ${status.ring}`}>
               <div className="flex items-center justify-between text-xs uppercase tracking-widest text-white/95">
                 <span>Current Score</span>
@@ -181,13 +284,14 @@ export function CalculatorPage({ config }: { config: CalculatorConfig }) {
               <div className="mt-3 flex items-baseline gap-2">
                 <motion.span
                   key={score.total}
-                  initial={{ scale: 0.9, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  className="font-display text-6xl font-bold tabular-nums"
+                  initial={false}
+                  animate={{ scale: [0.96, 1] }}
+                  transition={{ duration: 0.2 }}
+                  className="font-display text-6xl font-bold tabular-nums text-white"
                 >
                   {score.total}
                 </motion.span>
-                <span className="text-white/95">/ {config.maxPoints} {config.scoreUnit ?? "pts"}</span>
+                <span className="text-white/95">/ {config.maxPoints} {unit}</span>
               </div>
               <p className={`mt-1 text-sm font-semibold ${status.color}`}>● {status.label}</p>
               <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/10">
@@ -219,11 +323,21 @@ export function CalculatorPage({ config }: { config: CalculatorConfig }) {
                   <Link to="/book-consultation">Book Free Consultation <ArrowRight className="ml-1 h-4 w-4" /></Link>
                 </Button>
                 <a
-                  href={`https://wa.me/${SITE.whatsapp.replace(/\D/g, "")}`}
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-md border border-white/20 px-4 py-2 text-sm font-medium text-white transition hover:bg-white/10"
                 >
-                  <MessageCircle className="h-4 w-4" /> WhatsApp an expert
+                  <MessageCircle className="h-4 w-4" /> WhatsApp my score
                 </a>
+                <button
+                  type="button"
+                  onClick={copySummary}
+                  className="inline-flex items-center justify-center gap-2 rounded-md border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-white/90 transition hover:bg-white/10"
+                >
+                  {copied ? <Check className="h-3.5 w-3.5 text-emerald-300" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copied ? "Score copied" : "Copy score summary"}
+                </button>
               </div>
             </div>
 
@@ -344,7 +458,11 @@ export function CalculatorPage({ config }: { config: CalculatorConfig }) {
       )}
 
       {/* Lead capture */}
-      <LeadCapture country={config.country} />
+      <LeadCapture
+        country={config.country}
+        calculatorName={config.h1}
+        scoreSummary={`${score.total}/${config.maxPoints} ${unit} (${status.label})`}
+      />
     </PageShell>
   );
 }
@@ -390,7 +508,15 @@ function Breadcrumbs({ url, leaf }: { url: string; leaf: string }) {
   );
 }
 
-function LeadCapture({ country }: { country: string }) {
+function LeadCapture({
+  country,
+  calculatorName,
+  scoreSummary,
+}: {
+  country: string;
+  calculatorName: string;
+  scoreSummary: string;
+}) {
   const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", phone: "", occupation: "", experience: "" });
 
@@ -409,7 +535,7 @@ function LeadCapture({ country }: { country: string }) {
           email: form.email,
           phone: form.phone,
           country_interest: country,
-          message: `Eligibility report request — Occupation: ${form.occupation || "—"}, Experience: ${form.experience || "—"}`,
+          message: `${calculatorName} — Score: ${scoreSummary}. Occupation: ${form.occupation || "—"}, Experience: ${form.experience || "—"}`,
         },
       });
       toast.success("Thank you — our advisor will contact you within 24 hours.");

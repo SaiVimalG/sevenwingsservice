@@ -8,11 +8,15 @@ export const SERVICE_RELATED: Record<string, RelatedLink[]> = {
     { to: "/germany/shortage-occupations", label: "Germany shortage occupation list", description: "Check if your job is a Mangelberuf." },
     { to: "/services/jss-program", label: "JSS Program", description: "Job-search support for Germany roles." },
     { to: "/germany-opportunity-card-hyderabad", label: "Germany Opportunity Card help in Hyderabad", description: "Visit our HITEC City, Madhapur team for a document and eligibility review." },
+    { to: "/blog/germany/germany-opportunity-card-vs-job-seeker-visa", label: "Opportunity Card vs Job Seeker Visa", description: "Compare the two German job-search pathways." },
   ],
   "australia-pr": [
     { to: "/eligibility/australia/189-points-calculator", label: "Subclass 189 points calculator" },
     { to: "/eligibility/australia/190-points-calculator", label: "Subclass 190 points calculator" },
     { to: "/eligibility/australia/491-points-calculator", label: "Subclass 491 points calculator" },
+    { to: "/programs/australia-temporary-graduate-485", label: "Temporary Graduate Visa (485)" },
+    { to: "/programs/australia-employer-sponsored", label: "Employer Sponsored Visa" },
+    { to: "/programs/australia-partner-visa", label: "Partner Visa" },
     { to: "/services/jss-program", label: "JSS Program for Australia recruiters" },
   ],
   "canada-pr": [
@@ -21,11 +25,18 @@ export const SERVICE_RELATED: Record<string, RelatedLink[]> = {
     { to: "/eligibility/canada/saskatchewan-sinp-calculator", label: "Saskatchewan SINP calculator" },
     { to: "/eligibility/canada/quebec-skilled-worker-program", label: "Quebec Skilled Worker calculator" },
     { to: "/canada/noc-finder", label: "Canada NOC 2021 code finder" },
+    { to: "/programs/canada-lmia-work-permit", label: "LMIA Work Permit" },
+    { to: "/programs/canada-family-sponsorship", label: "Canada Family Sponsorship" },
+    { to: "/programs/canada-visitor-visa", label: "Canada Visitor Visa" },
   ],
   "jss-program": [
     { to: "/services/germany-opportunity-card", label: "Germany Opportunity Card" },
     { to: "/services/australia-pr", label: "Australia PR" },
     { to: "/services/canada-pr", label: "Canada PR" },
+    { to: "/programs/uk-visitor-visa", label: "UK Visitor Visa" },
+    { to: "/programs/schengen-visitor-visa", label: "Schengen Visitor Visa" },
+    { to: "/programs/usa-family-sponsorship", label: "USA Family Sponsorship" },
+    { to: "/programs/usa-green-card-pathway", label: "USA Green Card Pathway" },
     { to: "/eligibility", label: "Eligibility calculators hub" },
   ],
 };
@@ -68,6 +79,7 @@ export const CALCULATOR_RELATED: Record<string, RelatedLink[]> = {
   ],
   "/eligibility/germany/opportunity-card-calculator": [
     { to: "/services/germany-opportunity-card", label: "Germany Opportunity Card service" },
+    { to: "/germany-opportunity-card-hyderabad", label: "Germany Opportunity Card consultants in Hyderabad" },
     { to: "/germany/shortage-occupations", label: "Germany shortage occupation list" },
     { to: "/services/jss-program", label: "JSS Program (job search support)" },
   ],

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/layout/PageShell";
+import { breadcrumbJsonLd, socialImageMeta } from "@/lib/seo";
 
 type Section = {
   title: string;
@@ -84,8 +85,12 @@ export const Route = createFileRoute("/terms")({
       { property: "og:title", content: "Terms & Conditions | 7 Wings Immigration Hyderabad" },
       { property: "og:description", content: "Engagement terms for 7 Wings Immigration consultancy services." },
       { property: "og:url", content: "https://www.7wingsimmigration.com/terms" },
+      ...socialImageMeta(),
+      { name: "twitter:title", content: "Terms & Conditions | 7 Wings Immigration Hyderabad" },
+      { name: "twitter:description", content: "Engagement terms for 7 Wings Immigration consultancy services." },
     ],
     links: [{ rel: "canonical", href: "https://www.7wingsimmigration.com/terms" }],
+    scripts: [breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Terms & Conditions", path: "/terms" }])],
   }),
   component: () => (
     <PageShell>
