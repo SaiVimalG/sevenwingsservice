@@ -7,11 +7,19 @@
 ## Pages
 
 - [Home](/): Overview of services, success metrics and consultation booking.
-- [About](/about): Mission, values and the senior-led team behind 1000+ visa successes.
+- [About](/about): Mission, values and the senior-led team behind 7 Wings Immigration.
+- [Hyderabad Head Office](/hyderabad-office): HITEC City, Madhapur office details, walk-in checklist and directions.
 - [Services](/services): All immigration services and country pathways.
+- [Work Visas](/work-visas): Opportunity Card, EU Blue Card, Skilled Worker and employer-sponsored routes.
+- [Permanent Residency](/permanent-residency): Australia PR, Canada PR, Germany settlement and UK ILR pathways.
+- [Study Abroad](/study-abroad): Germany, Australia, Canada and UK student visa guidance.
+- [Visitor Visas](/visitor-visas): Schengen, UK, USA B1/B2, Canada and Australia tourist/visit visas.
+- [Fees & Process](/fees-and-process): Transparent fixed-fee structure and 4-stage milestone workflow.
+- [Compliance & Official Profile](/compliance): Verified offices, contact channels and anti-fraud charter.
+- [News & Updates](/news): 2026 policy briefings and platform announcements.
 - [Success Stories](/success-stories): Real client landings across Germany, Australia, Canada and the UK.
 - [Book a Consultation](/book-consultation): Free 30-minute eligibility call with a senior counsellor.
-- [Contact](/contact): Hi-Tech City, Madhapur, Hyderabad office details and enquiry form.
+- [Contact](/contact): Hi-Tech City, Madhapur, Hyderabad & Essen, Germany office details and enquiry form.
 - [FAQ](/faq): Common questions on visa pathways, fees and timelines.
 
 ## Services

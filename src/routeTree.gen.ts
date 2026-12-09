@@ -13,17 +13,25 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as BlackFridayOfferRouteImport } from './routes/black-friday-offer'
 import { Route as BookConsultationRouteImport } from './routes/book-consultation'
+import { Route as ComplianceRouteImport } from './routes/compliance'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EligibilityRouteImport } from './routes/eligibility'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as FeesAndProcessRouteImport } from './routes/fees-and-process'
 import { Route as GermanyOpportunityCardHyderabadRouteImport } from './routes/germany-opportunity-card-hyderabad'
+import { Route as HyderabadOfficeRouteImport } from './routes/hyderabad-office'
 import { Route as LeadsRouteImport } from './routes/leads'
+import { Route as NewsRouteImport } from './routes/news'
+import { Route as PermanentResidencyRouteImport } from './routes/permanent-residency'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RefundRouteImport } from './routes/refund'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as StudyAbroadRouteImport } from './routes/study-abroad'
 import { Route as SuccessStoriesRouteImport } from './routes/success-stories'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
+import { Route as VisitorVisasRouteImport } from './routes/visitor-visas'
+import { Route as WorkVisasRouteImport } from './routes/work-visas'
 import { Route as AdminBlogRouteImport } from './routes/admin.blog'
 import { Route as AdminLeadsRouteImport } from './routes/admin.leads'
 import { Route as AdminSeoRouteImport } from './routes/admin.seo'
@@ -74,6 +82,11 @@ const BookConsultationRoute = BookConsultationRouteImport.update({
   path: '/book-consultation',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ComplianceRoute = ComplianceRouteImport.update({
+  id: '/compliance',
+  path: '/compliance',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -89,15 +102,35 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FeesAndProcessRoute = FeesAndProcessRouteImport.update({
+  id: '/fees-and-process',
+  path: '/fees-and-process',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GermanyOpportunityCardHyderabadRoute =
   GermanyOpportunityCardHyderabadRouteImport.update({
     id: '/germany-opportunity-card-hyderabad',
     path: '/germany-opportunity-card-hyderabad',
     getParentRoute: () => rootRouteImport,
   } as any)
+const HyderabadOfficeRoute = HyderabadOfficeRouteImport.update({
+  id: '/hyderabad-office',
+  path: '/hyderabad-office',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LeadsRoute = LeadsRouteImport.update({
   id: '/leads',
   path: '/leads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PermanentResidencyRoute = PermanentResidencyRouteImport.update({
+  id: '/permanent-residency',
+  path: '/permanent-residency',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -115,6 +148,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudyAbroadRoute = StudyAbroadRouteImport.update({
+  id: '/study-abroad',
+  path: '/study-abroad',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SuccessStoriesRoute = SuccessStoriesRouteImport.update({
   id: '/success-stories',
   path: '/success-stories',
@@ -128,6 +166,16 @@ const TermsRoute = TermsRouteImport.update({
 const UnsubscribeRoute = UnsubscribeRouteImport.update({
   id: '/unsubscribe',
   path: '/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisitorVisasRoute = VisitorVisasRouteImport.update({
+  id: '/visitor-visas',
+  path: '/visitor-visas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkVisasRoute = WorkVisasRouteImport.update({
+  id: '/work-visas',
+  path: '/work-visas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminBlogRoute = AdminBlogRouteImport.update({
@@ -296,17 +344,25 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/black-friday-offer': typeof BlackFridayOfferRoute
   '/book-consultation': typeof BookConsultationRoute
+  '/compliance': typeof ComplianceRoute
   '/contact': typeof ContactRoute
   '/eligibility': typeof EligibilityRouteWithChildren
   '/faq': typeof FaqRoute
+  '/fees-and-process': typeof FeesAndProcessRoute
   '/germany-opportunity-card-hyderabad': typeof GermanyOpportunityCardHyderabadRoute
+  '/hyderabad-office': typeof HyderabadOfficeRoute
   '/leads': typeof LeadsRoute
+  '/news': typeof NewsRoute
+  '/permanent-residency': typeof PermanentResidencyRoute
   '/privacy': typeof PrivacyRoute
   '/refund': typeof RefundRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/study-abroad': typeof StudyAbroadRoute
   '/success-stories': typeof SuccessStoriesRoute
   '/terms': typeof TermsRoute
   '/unsubscribe': typeof UnsubscribeRoute
+  '/visitor-visas': typeof VisitorVisasRoute
+  '/work-visas': typeof WorkVisasRoute
   '/admin/blog': typeof AdminBlogRoute
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/seo': typeof AdminSeoRoute
@@ -342,16 +398,24 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/black-friday-offer': typeof BlackFridayOfferRoute
   '/book-consultation': typeof BookConsultationRoute
+  '/compliance': typeof ComplianceRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/fees-and-process': typeof FeesAndProcessRoute
   '/germany-opportunity-card-hyderabad': typeof GermanyOpportunityCardHyderabadRoute
+  '/hyderabad-office': typeof HyderabadOfficeRoute
   '/leads': typeof LeadsRoute
+  '/news': typeof NewsRoute
+  '/permanent-residency': typeof PermanentResidencyRoute
   '/privacy': typeof PrivacyRoute
   '/refund': typeof RefundRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/study-abroad': typeof StudyAbroadRoute
   '/success-stories': typeof SuccessStoriesRoute
   '/terms': typeof TermsRoute
   '/unsubscribe': typeof UnsubscribeRoute
+  '/visitor-visas': typeof VisitorVisasRoute
+  '/work-visas': typeof WorkVisasRoute
   '/admin/blog': typeof AdminBlogRoute
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/seo': typeof AdminSeoRoute
@@ -388,17 +452,25 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/black-friday-offer': typeof BlackFridayOfferRoute
   '/book-consultation': typeof BookConsultationRoute
+  '/compliance': typeof ComplianceRoute
   '/contact': typeof ContactRoute
   '/eligibility': typeof EligibilityRouteWithChildren
   '/faq': typeof FaqRoute
+  '/fees-and-process': typeof FeesAndProcessRoute
   '/germany-opportunity-card-hyderabad': typeof GermanyOpportunityCardHyderabadRoute
+  '/hyderabad-office': typeof HyderabadOfficeRoute
   '/leads': typeof LeadsRoute
+  '/news': typeof NewsRoute
+  '/permanent-residency': typeof PermanentResidencyRoute
   '/privacy': typeof PrivacyRoute
   '/refund': typeof RefundRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/study-abroad': typeof StudyAbroadRoute
   '/success-stories': typeof SuccessStoriesRoute
   '/terms': typeof TermsRoute
   '/unsubscribe': typeof UnsubscribeRoute
+  '/visitor-visas': typeof VisitorVisasRoute
+  '/work-visas': typeof WorkVisasRoute
   '/admin/blog': typeof AdminBlogRoute
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/seo': typeof AdminSeoRoute
@@ -436,17 +508,25 @@ export interface FileRouteTypes {
     | '/about'
     | '/black-friday-offer'
     | '/book-consultation'
+    | '/compliance'
     | '/contact'
     | '/eligibility'
     | '/faq'
+    | '/fees-and-process'
     | '/germany-opportunity-card-hyderabad'
+    | '/hyderabad-office'
     | '/leads'
+    | '/news'
+    | '/permanent-residency'
     | '/privacy'
     | '/refund'
     | '/sitemap.xml'
+    | '/study-abroad'
     | '/success-stories'
     | '/terms'
     | '/unsubscribe'
+    | '/visitor-visas'
+    | '/work-visas'
     | '/admin/blog'
     | '/admin/leads'
     | '/admin/seo'
@@ -482,16 +562,24 @@ export interface FileRouteTypes {
     | '/about'
     | '/black-friday-offer'
     | '/book-consultation'
+    | '/compliance'
     | '/contact'
     | '/faq'
+    | '/fees-and-process'
     | '/germany-opportunity-card-hyderabad'
+    | '/hyderabad-office'
     | '/leads'
+    | '/news'
+    | '/permanent-residency'
     | '/privacy'
     | '/refund'
     | '/sitemap.xml'
+    | '/study-abroad'
     | '/success-stories'
     | '/terms'
     | '/unsubscribe'
+    | '/visitor-visas'
+    | '/work-visas'
     | '/admin/blog'
     | '/admin/leads'
     | '/admin/seo'
@@ -527,17 +615,25 @@ export interface FileRouteTypes {
     | '/about'
     | '/black-friday-offer'
     | '/book-consultation'
+    | '/compliance'
     | '/contact'
     | '/eligibility'
     | '/faq'
+    | '/fees-and-process'
     | '/germany-opportunity-card-hyderabad'
+    | '/hyderabad-office'
     | '/leads'
+    | '/news'
+    | '/permanent-residency'
     | '/privacy'
     | '/refund'
     | '/sitemap.xml'
+    | '/study-abroad'
     | '/success-stories'
     | '/terms'
     | '/unsubscribe'
+    | '/visitor-visas'
+    | '/work-visas'
     | '/admin/blog'
     | '/admin/leads'
     | '/admin/seo'
@@ -574,17 +670,25 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   BlackFridayOfferRoute: typeof BlackFridayOfferRoute
   BookConsultationRoute: typeof BookConsultationRoute
+  ComplianceRoute: typeof ComplianceRoute
   ContactRoute: typeof ContactRoute
   EligibilityRoute: typeof EligibilityRouteWithChildren
   FaqRoute: typeof FaqRoute
+  FeesAndProcessRoute: typeof FeesAndProcessRoute
   GermanyOpportunityCardHyderabadRoute: typeof GermanyOpportunityCardHyderabadRoute
+  HyderabadOfficeRoute: typeof HyderabadOfficeRoute
   LeadsRoute: typeof LeadsRoute
+  NewsRoute: typeof NewsRoute
+  PermanentResidencyRoute: typeof PermanentResidencyRoute
   PrivacyRoute: typeof PrivacyRoute
   RefundRoute: typeof RefundRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  StudyAbroadRoute: typeof StudyAbroadRoute
   SuccessStoriesRoute: typeof SuccessStoriesRoute
   TermsRoute: typeof TermsRoute
   UnsubscribeRoute: typeof UnsubscribeRoute
+  VisitorVisasRoute: typeof VisitorVisasRoute
+  WorkVisasRoute: typeof WorkVisasRoute
   AdminBlogRoute: typeof AdminBlogRoute
   AdminLeadsRoute: typeof AdminLeadsRoute
   AdminSeoRoute: typeof AdminSeoRoute
@@ -635,6 +739,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BookConsultationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/compliance': {
+      id: '/compliance'
+      path: '/compliance'
+      fullPath: '/compliance'
+      preLoaderRoute: typeof ComplianceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -656,6 +767,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/fees-and-process': {
+      id: '/fees-and-process'
+      path: '/fees-and-process'
+      fullPath: '/fees-and-process'
+      preLoaderRoute: typeof FeesAndProcessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/germany-opportunity-card-hyderabad': {
       id: '/germany-opportunity-card-hyderabad'
       path: '/germany-opportunity-card-hyderabad'
@@ -663,11 +781,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GermanyOpportunityCardHyderabadRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hyderabad-office': {
+      id: '/hyderabad-office'
+      path: '/hyderabad-office'
+      fullPath: '/hyderabad-office'
+      preLoaderRoute: typeof HyderabadOfficeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/leads': {
       id: '/leads'
       path: '/leads'
       fullPath: '/leads'
       preLoaderRoute: typeof LeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/permanent-residency': {
+      id: '/permanent-residency'
+      path: '/permanent-residency'
+      fullPath: '/permanent-residency'
+      preLoaderRoute: typeof PermanentResidencyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -691,6 +830,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/study-abroad': {
+      id: '/study-abroad'
+      path: '/study-abroad'
+      fullPath: '/study-abroad'
+      preLoaderRoute: typeof StudyAbroadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/success-stories': {
       id: '/success-stories'
       path: '/success-stories'
@@ -710,6 +856,20 @@ declare module '@tanstack/react-router' {
       path: '/unsubscribe'
       fullPath: '/unsubscribe'
       preLoaderRoute: typeof UnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visitor-visas': {
+      id: '/visitor-visas'
+      path: '/visitor-visas'
+      fullPath: '/visitor-visas'
+      preLoaderRoute: typeof VisitorVisasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work-visas': {
+      id: '/work-visas'
+      path: '/work-visas'
+      fullPath: '/work-visas'
+      preLoaderRoute: typeof WorkVisasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/blog': {
@@ -964,17 +1124,25 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   BlackFridayOfferRoute: BlackFridayOfferRoute,
   BookConsultationRoute: BookConsultationRoute,
+  ComplianceRoute: ComplianceRoute,
   ContactRoute: ContactRoute,
   EligibilityRoute: EligibilityRouteWithChildren,
   FaqRoute: FaqRoute,
+  FeesAndProcessRoute: FeesAndProcessRoute,
   GermanyOpportunityCardHyderabadRoute: GermanyOpportunityCardHyderabadRoute,
+  HyderabadOfficeRoute: HyderabadOfficeRoute,
   LeadsRoute: LeadsRoute,
+  NewsRoute: NewsRoute,
+  PermanentResidencyRoute: PermanentResidencyRoute,
   PrivacyRoute: PrivacyRoute,
   RefundRoute: RefundRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  StudyAbroadRoute: StudyAbroadRoute,
   SuccessStoriesRoute: SuccessStoriesRoute,
   TermsRoute: TermsRoute,
   UnsubscribeRoute: UnsubscribeRoute,
+  VisitorVisasRoute: VisitorVisasRoute,
+  WorkVisasRoute: WorkVisasRoute,
   AdminBlogRoute: AdminBlogRoute,
   AdminLeadsRoute: AdminLeadsRoute,
   AdminSeoRoute: AdminSeoRoute,

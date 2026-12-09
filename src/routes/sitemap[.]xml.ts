@@ -25,6 +25,8 @@ export const Route = createFileRoute("/sitemap.xml")({
         const paths = [
           "/", "/about", "/services", "/success-stories", "/faq",
           "/contact", "/book-consultation", "/privacy", "/terms", "/refund",
+          "/hyderabad-office", "/work-visas", "/permanent-residency", "/study-abroad",
+          "/visitor-visas", "/compliance", "/fees-and-process", "/news",
           "/eligibility",
           "/germany-opportunity-card-hyderabad",
           "/canada/noc-finder",

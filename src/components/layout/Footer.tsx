@@ -82,6 +82,18 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            {[
+              { to: "/work-visas", label: "Work Visas" },
+              { to: "/permanent-residency", label: "Permanent Residency (PR)" },
+              { to: "/study-abroad", label: "Study Abroad" },
+              { to: "/visitor-visas", label: "Visitor Visas" },
+            ].map((l) => (
+              <li key={l.to}>
+                <Link to={l.to} className="transition-colors hover:text-gold">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 
@@ -90,7 +102,11 @@ export function Footer() {
           <ul className="space-y-3 text-sm text-white/90">
             {[
               { to: "/about", label: "About Us" },
+              { to: "/hyderabad-office", label: "Hyderabad Office" },
               { to: "/success-stories", label: "Success Stories" },
+              { to: "/fees-and-process", label: "Fees & Process" },
+              { to: "/compliance", label: "Compliance & Profile" },
+              { to: "/news", label: "News & Updates" },
               { to: "/faq", label: "FAQ" },
               { to: "/contact", label: "Contact" },
               { to: "/privacy", label: "Privacy Policy" },
