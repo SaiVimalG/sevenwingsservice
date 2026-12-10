@@ -91,16 +91,27 @@ function Contact() {
                 </div>
               </div>
               <div className="overflow-hidden rounded-2xl border border-black/5">
-                <iframe key={active.id} title={`7 Wings Immigration ${active.name} map`} width="100%" height="280" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={active.embed} />
-                <a
-                  href={active.directions}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 bg-navy-deep py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-mid"
-                >
-                  <Navigation className="h-4 w-4" />
-                  Get directions to {active.name}
-                </a>
+                <iframe key={active.id} title={`7 Wings Immigration ${active.name} map`} width="100%" height="300" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={active.embed} />
+                <div className="grid grid-cols-1 divide-y divide-white/15 bg-navy-deep sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+                  <a
+                    href={active.directions}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-mid"
+                  >
+                    <Navigation className="h-4 w-4 text-gold" />
+                    Get directions to {active.name}
+                  </a>
+                  <a
+                    href={active.mapsLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 py-3 text-sm font-semibold text-white/90 transition-colors hover:bg-navy-mid hover:text-white"
+                  >
+                    <MapPin className="h-4 w-4 text-gold" />
+                    Open in Google Maps
+                  </a>
+                </div>
               </div>
             </div>
           </Reveal>

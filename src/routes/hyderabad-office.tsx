@@ -111,7 +111,7 @@ const CONFIG: BrandPillarConfig = {
         postalCode: "500081",
         addressCountry: "IN",
       },
-      geo: { "@type": "GeoCoordinates", latitude: 17.4340529, longitude: 78.405003 },
+      geo: { "@type": "GeoCoordinates", latitude: 17.4469672, longitude: 78.3862461 },
       areaServed: ["Hyderabad", "Secunderabad", "Telangana", "India"],
     },
   ],

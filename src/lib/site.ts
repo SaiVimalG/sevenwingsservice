@@ -30,12 +30,13 @@ export const BRANCHES = [
     flag: "🇮🇳",
     address:
       "308, 3rd Floor, Jain Sadguru Capital Park, Silicon Valley, Madhapur, HITEC City, Hyderabad, Telangana 500081",
-    mapsLink: "https://share.google/k9vsSLHA776nPsZhN",
-    directions: "https://maps.app.goo.gl/Jq1ADcCZ5hi8gx6m9",
+    mapsLink:
+      "https://www.google.com/maps/place/7+Wings+Immigration/@17.4469672,78.3862461,17z/data=!3m1!4b1!4m6!3m5!1s0x3bcb912ec3755a31:0x5f130c32934576f!8m2!3d17.4469672!4d78.3862461!16s%2Fg%2F11nqxn82sv",
+    directions:
+      "https://www.google.com/maps/dir/?api=1&destination=" +
+      encodeURIComponent("7 Wings Immigration, Jain Sadguru Capital Park, Silicon Valley, Madhapur, Hyderabad, Telangana 500081"),
     embed:
-      "https://www.google.com/maps?q=" +
-      encodeURIComponent("7 Wings Immigration, Jain Sadguru Capital Park, Silicon Valley, Madhapur, Hyderabad, Telangana 500081") +
-      "&ll=17.4340529,78.405003&z=18&output=embed",
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.2662279811584!2d78.3862461!3d17.4469672!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb912ec3755a31%3A0x5f130c32934576f!2s7%20Wings%20Immigration!5e0!3m2!1sen!2sin!4v1796877222759!5m2!1sen!2sin",
   },
   {
     id: "germany",
