@@ -27,6 +27,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { SITE } from "@/lib/site";
+import { trackEvent } from "@/lib/analytics";
 import { toast } from "sonner";
 import type { CalculatorConfig } from "@/lib/eligibility/types";
 import { RelatedLinks } from "@/components/RelatedLinks";
@@ -83,6 +84,7 @@ export function CalculatorPage({ config }: { config: CalculatorConfig }) {
     try {
       await navigator.clipboard.writeText(lines.join("\n"));
       setCopied(true);
+      trackEvent("calculator_score_copy", { calculator_name: config.h1, score: score.total, country: config.country });
       toast.success("Score summary copied to clipboard.");
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -326,6 +328,7 @@ export function CalculatorPage({ config }: { config: CalculatorConfig }) {
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent("whatsapp_click", { source: "calculator_score_card", country: config.country, score: score.total })}
                   className="inline-flex items-center justify-center gap-2 rounded-md border border-white/20 px-4 py-2 text-sm font-medium text-white transition hover:bg-white/10"
                 >
                   <MessageCircle className="h-4 w-4" /> WhatsApp my score
@@ -538,6 +541,8 @@ function LeadCapture({
           message: `${calculatorName} — Score: ${scoreSummary}. Occupation: ${form.occupation || "—"}, Experience: ${form.experience || "—"}`,
         },
       });
+      trackEvent("qualify_lead", { form_source: "calculator_report", country_interest: country, calculator_name: calculatorName });
+      trackEvent("generate_lead", { form_source: "calculator_report", country_interest: country, calculator_name: calculatorName });
       toast.success("Thank you — our advisor will contact you within 24 hours.");
       setForm({ name: "", email: "", phone: "", occupation: "", experience: "" });
     } catch (err) {

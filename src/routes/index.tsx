@@ -38,7 +38,13 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       { rel: "canonical", href: "https://www.7wingsimmigration.com/" },
-      { rel: "preload", as: "image", href: hero768Img },
+      {
+        rel: "preload",
+        as: "image",
+        href: hero768Img,
+        imageSrcSet: `${hero768Img} 768w, ${hero960Img} 960w`,
+        imageSizes: "(min-width: 1024px) 711px, 100vw",
+      } as unknown as { rel: string; href: string },
     ],
     scripts: [faqJsonLd(FAQS.slice(0, 5))],
   }),
@@ -81,11 +87,9 @@ function Hero() {
 
       <div className="relative mx-auto grid max-w-[1200px] gap-12 px-0.5 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:items-center">
         <div className="px-2 sm:px-0">
-          <Reveal>
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-gold-soft backdrop-blur">
-              <Sparkles className="h-3.5 w-3.5" /> Global Migration Simplified
-            </p>
-          </Reveal>
+          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-gold-soft backdrop-blur">
+            <Sparkles className="h-3.5 w-3.5" /> Global Migration Simplified
+          </p>
           <h1 className="mt-6 font-display text-4xl font-bold leading-[1.04] sm:text-5xl md:text-7xl">
             <span className="mb-3 block font-sans text-xs font-semibold uppercase tracking-[0.2em] text-gold-soft sm:text-sm">
               Best Immigration Consultancy in Hyderabad
@@ -97,38 +101,32 @@ function Hero() {
             <RevealWords text="We've Got You." />
           </h1>
 
-          <Reveal delay={0.5}>
-            <p className="mt-7 max-w-xl text-base text-white/90 md:text-lg">
-              As immigration consultants in Hyderabad, 7 Wings Immigration helps professionals, students and families explore
-              <span className="text-gold"> Germany, Australia, Canada </span> and beyond — through trusted, transparent immigration pathways.
-            </p>
-          </Reveal>
-          <Reveal delay={0.7}>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Link to="/book-consultation"><MagneticButton className="btn-gold btn-gold-hover">Apply Now <ArrowRight className="h-4 w-4" /></MagneticButton></Link>
-              <Link to="/contact" className="group inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-medium text-white transition-all hover:border-gold hover:text-gold">
-                Book Free Consultation
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </div>
-          </Reveal>
+          <p className="mt-7 max-w-xl text-base text-white/90 md:text-lg">
+            As immigration consultants in Hyderabad, 7 Wings Immigration helps professionals, students and families explore
+            <span className="text-gold"> Germany, Australia, Canada </span> and beyond — through trusted, transparent immigration pathways.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-4">
+            <Link to="/book-consultation"><MagneticButton className="btn-gold btn-gold-hover">Apply Now <ArrowRight className="h-4 w-4" /></MagneticButton></Link>
+            <Link to="/contact" className="group inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-medium text-white transition-all hover:border-gold hover:text-gold">
+              Book Free Consultation
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
         </div>
 
-        <Reveal delay={0.3} y={40}>
-          <div className="relative">
-            <div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-gold/30 via-transparent to-sky/20 blur-2xl" />
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/10 shadow-elegant">
-              <img src={hero768Img} srcSet={`${hero768Img} 768w, ${hero960Img} 960w`} sizes="(min-width: 1024px) 711px, 100vw" alt="Indian professional couple looking out toward a Lufthansa jet at sunset" width={768} height={432} fetchPriority="high" decoding="async" className="aspect-video w-full object-cover" />
-              <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between rounded-2xl border border-white/15 bg-white/10 px-5 py-4 backdrop-blur-xl">
-                <div>
-                  <p className="text-xs uppercase tracking-wider text-gold-soft">Soar Beyond Borders</p>
-                  <p className="mt-1 font-display text-lg text-white">Land With Confidence.</p>
-                </div>
-                <div className="grid h-12 w-12 place-items-center rounded-full bg-gold text-navy-deep"><Sparkles className="h-4 w-4" /></div>
+        <div className="relative">
+          <div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-gold/30 via-transparent to-sky/20 blur-2xl" />
+          <div className="relative overflow-hidden rounded-[2rem] border border-white/10 shadow-elegant">
+            <img src={hero768Img} srcSet={`${hero768Img} 768w, ${hero960Img} 960w`} sizes="(min-width: 1024px) 711px, 100vw" alt="Indian professional couple looking out toward a Lufthansa jet at sunset" width={768} height={432} fetchPriority="high" decoding="async" className="aspect-video w-full object-cover" />
+            <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between rounded-2xl border border-white/15 bg-white/10 px-5 py-4 backdrop-blur-xl">
+              <div>
+                <p className="text-xs uppercase tracking-wider text-gold-soft">Soar Beyond Borders</p>
+                <p className="mt-1 font-display text-lg text-white">Land With Confidence.</p>
               </div>
+              <div className="grid h-12 w-12 place-items-center rounded-full bg-gold text-navy-deep"><Sparkles className="h-4 w-4" /></div>
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

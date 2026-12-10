@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { submitContact, submitConsultation } from "@/lib/forms.functions";
 import { SERVICES } from "@/lib/site";
+import { trackEvent } from "@/lib/analytics";
 import { PhoneField } from "./PhoneField";
 
 function makeFormId(prefix: string) {
@@ -89,6 +90,9 @@ export function ContactForm() {
           message: `${String(f.get("message") || "")}\n\n---\nForm ID: ${formId}\nSource: contact_page`,
         },
       });
+      const country = String(f.get("country_interest") || "Unspecified");
+      trackEvent("qualify_lead", { form_source: "contact_page", country_interest: country });
+      trackEvent("generate_lead", { form_source: "contact_page", country_interest: country });
       toast.success("Thanks! Our team will reply within 4 working hours.");
       (e.target as HTMLFormElement).reset();
     } catch (err) {
@@ -143,6 +147,9 @@ export function ConsultationForm() {
           notes: `${notes}\n\n---\nForm ID: ${formId}\nSource: book_consultation`.trim(),
         },
       });
+      const country = String(f.get("preferred_country") || "Unspecified");
+      trackEvent("qualify_lead", { form_source: "book_consultation", country_interest: country });
+      trackEvent("generate_lead", { form_source: "book_consultation", country_interest: country });
       toast.success("Consultation booked. We'll confirm your slot shortly.");
       (e.target as HTMLFormElement).reset();
     } catch (err) {
@@ -205,6 +212,8 @@ export function BlogContactForm() {
           message: `Blog sidebar enquiry — please call back.\n\n---\nForm ID: ${formId}\nSource: blog_sidebar\nPage: ${typeof window !== "undefined" ? window.location.pathname : "—"}`,
         },
       });
+      trackEvent("qualify_lead", { form_source: "blog_sidebar", page_path: typeof window !== "undefined" ? window.location.pathname : "" });
+      trackEvent("generate_lead", { form_source: "blog_sidebar", page_path: typeof window !== "undefined" ? window.location.pathname : "" });
       toast.success("Thanks! A senior counsellor will call you within 4 working hours.");
       (e.target as HTMLFormElement).reset();
     } catch (err) {

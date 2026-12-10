@@ -412,3 +412,8 @@ a.internal-link:not(.no-arrow):hover {
 .animate-fade-in {
   animation: lov-page-fade-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}

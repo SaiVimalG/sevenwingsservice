@@ -18,7 +18,7 @@ export function Footer() {
         </div>
       </div>
 
-    <footer className="relative overflow-hidden bg-navy-mesh text-white border-t-4 border-navy-deep">
+    <footer className="cv-auto relative overflow-hidden bg-navy-mesh text-white border-t-4 border-navy-deep">
       <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-8 px-4 pt-4 pb-6 sm:px-6 md:gap-12 md:pt-8 md:pb-14 lg:grid-cols-4">
         <div className="space-y-4 md:space-y-6 col-span-2 lg:col-span-1 pb-[2px]">
           <div className="flex items-center justify-start gap-4 -mt-2 mb-[5px]">

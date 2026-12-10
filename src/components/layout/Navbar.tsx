@@ -48,6 +48,17 @@ export function Navbar() {
     setServicesOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        setServicesOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <HeaderTop />

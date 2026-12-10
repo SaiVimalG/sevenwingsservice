@@ -21,6 +21,7 @@ import { toast } from "sonner";
 import { submitContact } from "@/lib/forms.functions";
 import { PhoneField } from "@/components/forms/PhoneField";
 import { SITE } from "@/lib/site";
+import { trackEvent } from "@/lib/analytics";
 
 const STORAGE_KEY = "7w_popup_shown_v1";
 const FORM_SOURCE = "popup_lead_v2";
@@ -103,11 +104,24 @@ export function PopupLeadForm() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (hasPopupBeenDismissed()) return;
+    const suppressed = [
+      "/contact",
+      "/book-consultation",
+      "/leads",
+      "/eligibility",
+      "/canada/noc-finder",
+      "/germany/shortage-occupations",
+      "/admin",
+    ].some((p) => pathname.startsWith(p));
+    if (suppressed) {
+      setOpen(false);
+      return;
+    }
     setOpen(false);
     setAccepted(false);
     setSubmitted(false);
     triggerRef.current = (document.activeElement as HTMLElement) ?? null;
-    const t = setTimeout(() => setOpen(true), 5000);
+    const t = setTimeout(() => setOpen(true), 1000);
     return () => clearTimeout(t);
   }, [pathname]);
 
@@ -163,15 +177,14 @@ export function PopupLeadForm() {
       });
       setSubmitted(true);
       markPopupDismissed();
+      trackEvent("qualify_lead", { form_source: FORM_SOURCE, country_interest: country || "Unspecified", visa_type: visa || "Unspecified" });
+      trackEvent("generate_lead", { form_source: FORM_SOURCE, country_interest: country || "Unspecified" });
       toast.success("Thank you! We will contact you shortly.", {
         description: "A counsellor will call you within 4 working hours.",
       });
       setTimeout(() => {
         setOpen(false);
-        toast.success("Thank you! We will contact you shortly.", {
-          description: "A counsellor will call you within 4 working hours.",
-        });
-      }, 4000);
+      }, 3000);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Submission failed");
     } finally {

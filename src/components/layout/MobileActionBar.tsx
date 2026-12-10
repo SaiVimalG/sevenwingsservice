@@ -1,5 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Mail, MessageCircle, Phone, Users } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 const CALL_NUMBER = "+91 80621 80254";
 const CALL_HREF = `tel:${CALL_NUMBER.replace(/\s/g, "")}`;
@@ -20,6 +21,7 @@ export function MobileActionBar() {
         <div className="flex items-stretch justify-around">
           <a
             href={CALL_HREF}
+            onClick={() => trackEvent("phone_click", { source: "mobile_action_bar" })}
             className="flex flex-1 flex-col items-center gap-1 border-r border-navy/10 py-1 active:opacity-80"
             aria-label={`Call us at ${CALL_NUMBER}`}
           >
@@ -33,6 +35,7 @@ export function MobileActionBar() {
             href={WHATSAPP_HREF}
             target="_blank"
             rel="noreferrer"
+            onClick={() => trackEvent("whatsapp_click", { source: "mobile_action_bar" })}
             className="flex flex-1 flex-col items-center gap-1 border-r border-navy/10 py-1 active:opacity-80"
             aria-label="Chat with us on WhatsApp"
           >

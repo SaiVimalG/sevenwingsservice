@@ -6,17 +6,49 @@ const PopupLeadForm = lazy(() =>
   import("./PopupLeadForm").then((m) => ({ default: m.PopupLeadForm })),
 );
 
+const POPUP_SUPPRESSED_PREFIXES = [
+  "/contact",
+  "/book-consultation",
+  "/leads",
+  "/eligibility",
+  "/canada/noc-finder",
+  "/germany/shortage-occupations",
+  "/admin",
+];
+
+function shouldLoadPopup(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    if (window.localStorage.getItem("7w_popup_shown_v1") === "true") return false;
+  } catch {
+    // ignore storage errors
+  }
+  const path = window.location.pathname;
+  return !POPUP_SUPPRESSED_PREFIXES.some((prefix) => path.startsWith(prefix));
+}
+
 export function PageShell({ children }: { children: ReactNode }) {
   const [showPopup, setShowPopup] = useState(false);
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const w = window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
-    const id = w.requestIdleCallback
-      ? w.requestIdleCallback(() => setShowPopup(true), { timeout: 6000 })
-      : (window.setTimeout(() => setShowPopup(true), 4000) as unknown as number);
+    if (!shouldLoadPopup()) return;
+    let triggered = false;
+    const trigger = () => {
+      if (triggered) return;
+      triggered = true;
+      setShowPopup(true);
+    };
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      if (max > 0 && doc.scrollTop / max >= 0.45) {
+        trigger();
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const timer = window.setTimeout(trigger, 18000);
     return () => {
-      if (w.cancelIdleCallback) w.cancelIdleCallback(id);
-      else window.clearTimeout(id);
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(timer);
     };
   }, []);
   return (

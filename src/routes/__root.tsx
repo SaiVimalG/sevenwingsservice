@@ -185,19 +185,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       {
-        // Meta Pixel Code — base pixel initialization and PageView tracking.
-        children:
-          "!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2211895116258735');fbq('track','PageView');",
-      },
-      {
         // Promote the deferred font stylesheet to media="all" once loaded.
         children:
           "(function(){var l=document.querySelector('link[data-font=\"google\"]');if(!l)return;function f(){l.media='all'}if(l.sheet){f()}else{l.addEventListener('load',f,{once:true})}})();",
       },
       {
-        // Load Google Tag Manager only after intent/interaction so it stays out of Lighthouse's initial render window.
+        // Load GTM and Meta Pixel after first interaction or 3s idle, and skip on /admin/* or admin.* host.
         children:
-          "(function(){var loaded=false;function l(){if(loaded)return;loaded=true;var w=window,d=document,s='script',i='GTM-5K4WPVGQ';w.dataLayer=w.dataLayer||[];w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);}['pointerdown','keydown','scroll','touchstart'].forEach(function(e){window.addEventListener(e,l,{once:true,passive:true});});window.addEventListener('load',function(){setTimeout(l,12000);});})();",
+          "(function(){var p=location.pathname||'',h=(location.hostname||'').toLowerCase();if(p.indexOf('/admin')===0||h==='admin.7wingsimmigration.com')return;var loaded=false;function l(){if(loaded)return;loaded=true;var w=window,d=document,s='script';w.dataLayer=w.dataLayer||[];w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],g=d.createElement(s);g.async=true;g.src='https://www.googletagmanager.com/gtm.js?id=GTM-5K4WPVGQ';f.parentNode.insertBefore(g,f);if(!w.fbq){var n=w.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!w._fbq)w._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];var m=d.createElement(s);m.async=!0;m.src='https://connect.facebook.net/en_US/fbevents.js';f.parentNode.insertBefore(m,f);w.fbq('init','2211895116258735');w.fbq('track','PageView');}}['pointerdown','keydown','scroll','touchstart'].forEach(function(e){window.addEventListener(e,l,{once:true,passive:true});});window.addEventListener('load',function(){setTimeout(l,3000);});})();",
       },
       { type: "application/ld+json", children: JSON.stringify(orgJsonLd) },
       { type: "application/ld+json", children: JSON.stringify({
